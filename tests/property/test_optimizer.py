@@ -28,7 +28,7 @@ def problems(draw, largest=60):
     budget = draw(st.floats(0, 200)) if draw(st.booleans()) else float(e.cost.sum())
     contacts = draw(st.none() | st.integers(0, n))
     excluded = rng.random(n) < 0.2
-    rules = Rules(budget, contacts, draw(st.sampled_from([0.0, 5.0])), excluded)
+    rules = Rules(budget, contacts, draw(st.sampled_from([0.0, 5.0])), excluded=excluded)
     return e, margin, rules
 
 

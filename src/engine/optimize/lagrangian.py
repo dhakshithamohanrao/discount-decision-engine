@@ -30,7 +30,7 @@ class Solution:
         return int(np.count_nonzero(self.level))
 
 
-def _choose(
+def choose(
     value: np.ndarray, cost: np.ndarray, price: float, max_contacts: int | None
 ) -> np.ndarray:
     """Best level per customer at this budget price. value is minus infinity where forbidden."""
@@ -46,7 +46,7 @@ def _choose(
     return level
 
 
-def _pick(table: np.ndarray, level: np.ndarray) -> np.ndarray:
+def pick(table: np.ndarray, level: np.ndarray) -> np.ndarray:
     """The chosen column per customer, and 0 for customers who get nothing."""
     padded = table[np.arange(len(level)), np.maximum(level - 1, 0)]
     return np.where(level > 0, padded, 0.0)
@@ -66,8 +66,8 @@ def solve(
     value = e.extra_margin if allowed is None else np.where(allowed, e.extra_margin, -np.inf)
 
     def at(price: float) -> tuple[np.ndarray, float]:
-        level = _choose(value, e.cost, price, max_contacts)
-        return level, float(_pick(e.cost, level).sum())
+        level = choose(value, e.cost, price, max_contacts)
+        return level, float(pick(e.cost, level).sum())
 
     level, cost = at(0.0)
     price = 0.0
@@ -94,8 +94,8 @@ def solve(
         price = high
         level = _fill(e, level, rich, budget, max_contacts)
     level = _never_over(e, level, budget)
-    cost = float(_pick(e.cost, level).sum())
-    return Solution(level, price, cost, float(_pick(e.profit, level).sum()))
+    cost = float(pick(e.cost, level).sum())
+    return Solution(level, price, cost, float(pick(e.profit, level).sum()))
 
 
 def _fill(
@@ -104,12 +104,12 @@ def _fill(
     """Spend what is left on changes from the affordable plan towards the one just too dear."""
     level = level.copy()
     rows = np.flatnonzero(rich != level)
-    extra_cost = _pick(e.cost, rich)[rows] - _pick(e.cost, level)[rows]
-    extra_profit = _pick(e.profit, rich)[rows] - _pick(e.profit, level)[rows]
+    extra_cost = pick(e.cost, rich)[rows] - pick(e.cost, level)[rows]
+    extra_profit = pick(e.profit, rich)[rows] - pick(e.profit, level)[rows]
     useful = extra_profit > 0
     rows, extra_cost, extra_profit = rows[useful], extra_cost[useful], extra_profit[useful]
     order = np.argsort(-extra_profit / np.maximum(extra_cost, 1e-12), kind="stable")
-    left = budget - float(_pick(e.cost, level).sum())
+    left = budget - float(pick(e.cost, level).sum())
     contacts = int(np.count_nonzero(level))
     for i in order:
         row = rows[i]
@@ -126,8 +126,8 @@ def _fill(
 
 def _never_over(e: Economics, level: np.ndarray, budget: float) -> np.ndarray:
     """Guard against rounding: drop the weakest customers if the sum is above the budget."""
-    while (total := float(_pick(e.cost, level).sum())) > budget and np.any(level):
-        cost, profit = _pick(e.cost, level), _pick(e.profit, level)
+    while (total := float(pick(e.cost, level).sum())) > budget and np.any(level):
+        cost, profit = pick(e.cost, level), pick(e.profit, level)
         ratio = np.where(level > 0, profit / np.maximum(cost, 1e-12), np.inf)
         order = np.argsort(ratio)
         drop = int(np.searchsorted(np.cumsum(cost[order]), total - budget)) + 1
