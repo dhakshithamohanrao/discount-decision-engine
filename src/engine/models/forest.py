@@ -29,7 +29,7 @@ class CausalForest:
             min_samples_leaf=settings["min_samples_leaf"],
             max_depth=settings["max_depth"],
             max_samples=0.4,
-            n_jobs=config["threads"],
+            n_jobs=min(config["threads"], 2),  # every worker copies its sample
             random_state=seed,
         )
         self.model.fit(x, t - data.t.mean(), y - expected)
