@@ -59,3 +59,16 @@ jobs:
       - run: terraform fmt -check -diff
       - run: terraform init -backend=false
       - run: terraform validate
+
+  hosted-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: Open the dashboard with only what the demo host installs
+        run: |
+          uv venv --python 3.13 /tmp/demo
+          uv pip install --python /tmp/demo -r app/requirements.txt pytest
+          cp tests/integration/test_dashboard.py /tmp/test_dashboard.py
+          sed -i "s|Path(__file__).parents\[2\]|Path('$PWD')|" /tmp/test_dashboard.py
+          /tmp/demo/bin/python -m pytest -p no:cacheprovider --rootdir /tmp /tmp/test_dashboard.py

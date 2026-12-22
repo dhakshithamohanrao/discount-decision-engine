@@ -3,8 +3,15 @@
 uv run streamlit run app/dashboard.py
 """
 
+import sys
+from pathlib import Path
+
 import streamlit as st
-from shared import settings
+
+# A hosted demo installs only the requirements, not this project.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from shared import settings  # noqa: E402
 
 st.set_page_config(
     page_title="Discount decision engine", page_icon=":material/sell:", layout="wide"
