@@ -1,0 +1,15 @@
+# Phase 6: does a personal choice between several treatments beat one treatment for everybody?
+# One success is worth 1. All costs are shares of that value and are ASSUMPTIONS, because
+# neither dataset publishes real costs. redeemed is paid per success, sent per customer.
+folds: 3
+seeds: [0, 1, 2, 3, 4]
+models:
+  threads: 4
+  response: { objective: binary, learning_rate: 0.05, num_leaves: 15, min_data_in_leaf: 300, lambda_l2: 5.0, feature_fraction: 0.8, rounds: 100 }
+hillstrom:
+  outcome: visit
+  names: ["Men's e-mail", "Women's e-mail"]
+  scenarios:
+    low:    { redeemed: [0.0, 0.0], sent: 0.02 }
+    medium: { redeemed: [0.0, 0.0], sent: 0.05 }
+    high:   { redeemed: [0.0, 0.0], sent: 0.08 }

@@ -240,7 +240,29 @@ def simulator_profit() -> None:
     save(fig, "simulator_profit")
 
 
+def coupon_choice() -> None:
+    """Personal choice, one treatment for everybody, and their difference, per cost scenario."""
+    data = load("coupon_choice_hillstrom")
+    fig, axes = plt.subplots(1, 3, figsize=(9, 2.9), sharex=True, sharey=True)
+    for ax, (scenario, r) in zip(axes, data["scenarios"].items(), strict=True):
+        for y, (key, color) in enumerate((("personal", BLUE), ("single", ORANGE))):
+            v = r[key]
+            ax.plot([v["low"], v["high"]], [y, y], color=color, alpha=0.4, linewidth=3)
+            ax.plot(v["value"], y, "o", color=color, markersize=8)
+        ax.axvline(0, color=MUTED, linewidth=1.5, linestyle=(0, (6, 4)))
+        cost = 100 * r["costs"]["sent"]
+        ax.set_title(
+            f"{scenario.capitalize()} cost: {cost:.0f}% of a visit", loc="left", fontsize=11
+        )
+        ax.grid(axis="y", visible=False)
+    axes[0].set_yticks([0, 1], ["Personal choice", "Best single e-mail"], color=INK)
+    axes[0].set_ylim(1.6, -0.6)
+    axes[1].set_xlabel("Net extra visits per 1,000 customers, with 95% interval (assumed costs)")
+    save(fig, "coupon_choice")
+
+
 FIGURES = {
+    "coupon_choice_hillstrom": [coupon_choice],
     "simulator_gaps": [simulator_budget, voucher_mix],
     "effect_models_validation": [model_ranking, model_budget_curves, calibration],
     "simulator_profit": [simulator_profit],
