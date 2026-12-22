@@ -70,16 +70,10 @@ st.altair_chart(
     alt=f"The engine's expected profit is {euro(rows[0]['Expected profit'])}, against "
     f"{euro(rival['Expected profit'])} for the best simple alternative",
 )
+amounts = ["Cost", "Expected profit", "Low", "High"]
 st.dataframe(
-    table,
+    table.style.format(euro, subset=amounts).format("{:,.0f}", subset=["Vouchers"]),
     hide_index=True,
-    column_config={
-        "Vouchers": st.column_config.NumberColumn(format="localized"),
-        **{
-            c: st.column_config.NumberColumn(format="€%,d")
-            for c in ("Cost", "Expected profit", "Low", "High")
-        },
-    },
     alt="Vouchers, cost and expected profit for the engine and four alternatives",
 )
 st.caption(
