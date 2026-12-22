@@ -61,6 +61,14 @@ def test_the_same_input_gives_the_same_plan(client):
         assert a[key] == b[key]
 
 
+def test_the_profit_trained_model_makes_its_own_plan(client):
+    two_step = _create(client)
+    trained = _create(client, approach="profit_trained")
+    assert trained["rules"]["approach"] == "profit_trained"
+    assert trained["expected_cost_eur"] <= trained["rules"]["budget_eur"]
+    assert trained["vouchers"] != two_step["vouchers"]
+
+
 def test_rules_are_applied(client):
     only = _create(client, vouchers_eur=[5])["vouchers"]
     assert only["10"] == only["15"] == 0 < only["5"]
@@ -82,6 +90,7 @@ def test_rules_are_applied(client):
         {"control_share": 0},
         {"excluded_customers": [10_000]},
         {"surprise": 1},
+        {"approach": "guess"},
     ],
 )
 def test_invalid_input_is_refused_with_a_reason(client, bad):

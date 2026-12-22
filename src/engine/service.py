@@ -14,6 +14,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
+from functools import cached_property
 from pathlib import Path
 from typing import Any
 
@@ -21,11 +22,14 @@ import numpy as np
 
 from engine import __version__
 from engine.config import load_yaml
+from engine.models.profit_learner import ProfitLearner
 from engine.models.voucher import VoucherModel
 from engine.optimize.planner import Evidence, Plan, Planner
 from engine.optimize.rules import Rules
 from engine.simulate.customers import FEATURES
 from engine.simulate.response import make_world
+
+APPROACHES = ("two_step", "profit_trained")
 
 
 @dataclass(frozen=True)
@@ -37,6 +41,7 @@ class PlanRequest:
     min_margin_after_voucher_eur: float = 0.0
     excluded_customers: tuple[int, ...] = ()
     control_share: float = 0.1
+    approach: str = "two_step"  # or "profit_trained"
 
 
 class Shop:
@@ -45,6 +50,7 @@ class Shop:
     def __init__(self, world: str = "strong", seed: int = 0, **changes: Any) -> None:
         self.config = load_yaml("simulator") | changes
         self.layer = self.config["layer"]
+        self.seed = seed
         self.levels_eur = [float(v) for v in self.config["levels_eur"]]
         self.world = make_world(world, self.config, seed)
         test = self.world.experiment
@@ -69,9 +75,34 @@ class Shop:
         )
         return float(e.cost[:, 0].sum())
 
-    def planner(self, margin_factor: float = 1.0) -> Planner:
+    @cached_property
+    def profit_model(self) -> tuple[ProfitLearner, np.ndarray]:
+        """The profit-trained model and its ratios for the customers. Trained when first used."""
+        test, seed = self.world.experiment, self.seed
+        settings, folds = self.config["models"]["profit"], self.config["folds"]
+        message = self.config["message_cost_eur"]
+        learner = ProfitLearner(settings, self.levels_eur, message, folds, seed)
+        learner.fit(test.x, test.t, test.y, FEATURES)
+        return learner, learner.predict(self.world.customers.x)
+
+    def euro_ratio(self, request: PlanRequest) -> np.ndarray | None:
+        """Extra margin per extra euro for every customer, or None for the two-step engine."""
+        if request.approach == "two_step":
+            return None
+        learner, ratio = self.profit_model
+        return learner.euro_ratio(ratio, self.margin_eur * request.margin_factor)
+
+    def planner(self, margin_factor: float = 1.0, approach: str = "two_step") -> Planner:
+        if approach not in APPROACHES:
+            raise ValueError(f"approach must be one of {', '.join(APPROACHES)}")
         test = self.evidence
-        scaled = Evidence(test.probabilities, test.t, test.y, test.margin_eur * margin_factor)
+        margin = test.margin_eur * margin_factor
+        ratio = None
+        if approach == "profit_trained":
+            learner, _ = self.profit_model
+            assert learner.out_of_fold is not None
+            ratio = learner.euro_ratio(learner.out_of_fold, margin)
+        scaled = Evidence(test.probabilities, test.t, test.y, margin, ratio)
         return Planner(scaled, self.levels_eur, self.config["message_cost_eur"])
 
     def plan(self, request: PlanRequest, *, compare: bool = True) -> Plan:
@@ -87,10 +118,11 @@ class Shop:
             tuple(float(v) for v in request.vouchers_eur),
             excluded,
         )
-        return self.planner(request.margin_factor).plan(
+        return self.planner(request.margin_factor, request.approach).plan(
             self.probabilities,
             self.margin_eur * request.margin_factor,
             rules,
+            euro_ratio=self.euro_ratio(request),
             control_share=request.control_share,
             compare=compare,
         )
@@ -233,9 +265,9 @@ def summarize_plan(shop: Shop, plan: Plan) -> dict[str, Any]:
 
 def explain(shop: Shop, request: PlanRequest, plan: Plan) -> dict[str, dict[str, int]]:
     """Count customers by the reason for what they receive."""
-    planner = shop.planner(request.margin_factor)
+    planner = shop.planner(request.margin_factor, request.approach)
     margin = shop.margin_eur * request.margin_factor
-    e = planner.economics(shop.probabilities, margin)
+    e = planner.economics(shop.probabilities, margin, shop.euro_ratio(request))
     excluded = np.zeros(shop.customers, dtype=bool)
     excluded[list(request.excluded_customers)] = True
     rules = Rules(

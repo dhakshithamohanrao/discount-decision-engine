@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from engine.service import PlanRequest
@@ -17,6 +19,10 @@ class PlanInput(BaseModel):
     min_margin_after_voucher_eur: float = Field(0.0, ge=0, allow_inf_nan=False)
     excluded_customers: list[int] = Field([], description="Never contacted, e.g. opted out")
     control_share: float = Field(0.1, ge=0.01, le=0.5, description="Random share held back")
+
+    approach: Literal["two_step", "profit_trained"] = Field(
+        "two_step", description="Which model values the vouchers"
+    )
 
     def to_request(self) -> PlanRequest:
         data = self.model_dump()

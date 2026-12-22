@@ -46,3 +46,13 @@ def test_export_appears_only_after_approval(app):
     assert app.get("download_button")
     app.slider(key="budget").set_value(1_000).run()  # another plan needs its own approval
     assert not app.get("download_button")
+
+
+def test_the_model_switch_changes_the_plan(app):
+    before = app.metric[2].value
+    app.segmented_control(key="approach").set_value("profit_trained").run()
+    for page in ("plan", "why"):
+        app.switch_page(f"app_pages/{page}.py").run()
+        assert not app.exception, page
+    app.switch_page("app_pages/plan.py").run()
+    assert app.metric[2].value != before

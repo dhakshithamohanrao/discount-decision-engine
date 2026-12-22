@@ -11,6 +11,8 @@ from engine.optimize.planner import Plan
 from engine.paths import ROOT
 from engine.service import PlanRequest, PlanStore, Shop
 
+APPROACHES = {"two_step": "Two-step", "profit_trained": "Profit-trained"}
+
 
 @st.cache_resource(show_spinner="Training the models on the simulated test, about 15 seconds…")
 def get_shop() -> Shop:
@@ -96,6 +98,15 @@ def settings() -> PlanRequest:
             key="control",
             help="These customers get nothing, so that you can measure the real effect later.",
         )
+        approach = st.segmented_control(
+            "Model",
+            list(APPROACHES),
+            default="two_step",
+            format_func=APPROACHES.get,
+            key="approach",
+            help="Two-step predicts purchases first and then optimizes. The profit-trained model "
+            "learns extra margin per euro directly. Its first use takes about 15 seconds.",
+        )
         st.caption(
             f"Data layer: simulated. {shop.customers:,} invented customers, no real people. "
             f"Model {shop.model_version}."
@@ -109,6 +120,7 @@ def settings() -> PlanRequest:
         vouchers_eur=tuple(sorted(vouchers)),
         max_contacts=limit,
         control_share=control / 100,
+        approach=approach or "two_step",
     )
 
 
