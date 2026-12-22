@@ -1,0 +1,1844 @@
+{
+ "layer": "Simulated customers. The true effects are known because we made them up.",
+ "seeds": 5,
+ "table": [
+  {
+   "world": "strong",
+   "spend": 0.25,
+   "two_step": 16980.16072380988,
+   "two_step_recommended": 5,
+   "profit_trained": 18976.788733554968,
+   "profit_trained_recommended": 5,
+   "difference": {
+    "value": 1996.6280097450842,
+    "low": 1571.4673030330289,
+    "high": 2421.7887164571393
+   }
+  },
+  {
+   "world": "strong",
+   "spend": 0.5,
+   "two_step": 22110.409179932765,
+   "two_step_recommended": 5,
+   "profit_trained": 23428.467916271253,
+   "profit_trained_recommended": 5,
+   "difference": {
+    "value": 1318.0587363384868,
+    "low": 431.07640072447646,
+    "high": 2205.041071952497
+   }
+  },
+  {
+   "world": "strong",
+   "spend": 0.75,
+   "two_step": 21704.314008937792,
+   "two_step_recommended": 5,
+   "profit_trained": 23166.77913698333,
+   "profit_trained_recommended": 5,
+   "difference": {
+    "value": 1462.4651280455357,
+    "low": 394.5358988111466,
+    "high": 2530.394357279925
+   }
+  },
+  {
+   "world": "weak",
+   "spend": 0.25,
+   "two_step": -2062.4815697023123,
+   "two_step_recommended": 0,
+   "profit_trained": -1846.25498557144,
+   "profit_trained_recommended": 0,
+   "difference": {
+    "value": 216.2265841308719,
+    "low": -617.6250617628207,
+    "high": 1050.0782300245644
+   }
+  },
+  {
+   "world": "weak",
+   "spend": 0.5,
+   "two_step": -2062.4815697023123,
+   "two_step_recommended": 0,
+   "profit_trained": -1846.25498557144,
+   "profit_trained_recommended": 0,
+   "difference": {
+    "value": 216.2265841308719,
+    "low": -617.6250617628207,
+    "high": 1050.0782300245644
+   }
+  },
+  {
+   "world": "weak",
+   "spend": 0.75,
+   "two_step": -2062.4815697023123,
+   "two_step_recommended": 0,
+   "profit_trained": -1846.25498557144,
+   "profit_trained_recommended": 0,
+   "difference": {
+    "value": 216.2265841308719,
+    "low": -617.6250617628207,
+    "high": 1050.0782300245644
+   }
+  },
+  {
+   "world": "no_effect",
+   "spend": 0.25,
+   "two_step": -5.7704835548054385,
+   "two_step_recommended": 0,
+   "profit_trained": -2254.597030526648,
+   "profit_trained_recommended": 0,
+   "difference": {
+    "value": -2248.826546971842,
+    "low": -2658.3727944444745,
+    "high": -1839.2802994992096
+   }
+  },
+  {
+   "world": "no_effect",
+   "spend": 0.5,
+   "two_step": -5.7704835548054385,
+   "two_step_recommended": 0,
+   "profit_trained": -2254.597030526648,
+   "profit_trained_recommended": 0,
+   "difference": {
+    "value": -2248.826546971842,
+    "low": -2658.3727944444745,
+    "high": -1839.2802994992096
+   }
+  },
+  {
+   "world": "no_effect",
+   "spend": 0.75,
+   "two_step": -5.7704835548054385,
+   "two_step_recommended": 0,
+   "profit_trained": -2254.597030526648,
+   "profit_trained_recommended": 0,
+   "difference": {
+    "value": -2248.826546971842,
+    "low": -2658.3727944444745,
+    "high": -1839.2802994992096
+   }
+  },
+  {
+   "world": "noisy",
+   "spend": 0.25,
+   "two_step": 4112.782315676847,
+   "two_step_recommended": 0,
+   "profit_trained": 7816.491326905612,
+   "profit_trained_recommended": 1,
+   "difference": {
+    "value": 3703.709011228765,
+    "low": 2818.0219243774677,
+    "high": 4589.396098080062
+   }
+  },
+  {
+   "world": "noisy",
+   "spend": 0.5,
+   "two_step": 5412.692652354433,
+   "two_step_recommended": 0,
+   "profit_trained": 9108.203271847757,
+   "profit_trained_recommended": 1,
+   "difference": {
+    "value": 3695.5106194933223,
+    "low": 2328.849728704281,
+    "high": 5062.171510282364
+   }
+  },
+  {
+   "world": "noisy",
+   "spend": 0.75,
+   "two_step": 4264.872158870582,
+   "two_step_recommended": 0,
+   "profit_trained": 9101.321599501262,
+   "profit_trained_recommended": 1,
+   "difference": {
+    "value": 4836.449440630681,
+    "low": 3180.5692764969153,
+    "high": 6492.329604764447
+   }
+  }
+ ],
+ "runs": [
+  {
+   "world": "strong",
+   "seed": 0,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 19240.39956761634,
+     "two_step": {
+      "true_profit": 17850.73170369216,
+      "true_cost": 18885.385560279443,
+      "contacts": 22101,
+      "recommended": true,
+      "promised": {
+       "value": 16479.516433843706,
+       "low": 11093.084709458983,
+       "high": 21865.948158228428
+      }
+     },
+     "profit_trained": {
+      "true_profit": 19596.86702573324,
+      "true_cost": 19676.819294959783,
+      "contacts": 23613,
+      "recommended": true,
+      "promised": {
+       "value": 19506.376652898995,
+       "low": 14434.22264644741,
+       "high": 24578.530659350577
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 38480.79913523268,
+     "two_step": {
+      "true_profit": 22488.956541297426,
+      "true_cost": 37648.30641101372,
+      "contacts": 39630,
+      "recommended": true,
+      "promised": {
+       "value": 22154.397711562993,
+       "low": 15798.606037499843,
+       "high": 28510.189385626138
+      }
+     },
+     "profit_trained": {
+      "true_profit": 24089.88628411555,
+      "true_cost": 38895.42767487612,
+      "contacts": 42409,
+      "recommended": true,
+      "promised": {
+       "value": 21086.948281476027,
+       "low": 14933.329795216494,
+       "high": 27240.56676773556
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 57721.19870284902,
+     "two_step": {
+      "true_profit": 22096.694999474785,
+      "true_cost": 51428.58372318784,
+      "contacts": 49309,
+      "recommended": true,
+      "promised": {
+       "value": 21071.546907352596,
+       "low": 14307.831430146134,
+       "high": 27835.262384559057
+      }
+     },
+     "profit_trained": {
+      "true_profit": 23994.988508138707,
+      "true_cost": 43353.312125523385,
+      "contacts": 45584,
+      "recommended": true,
+      "promised": {
+       "value": 20381.756998600504,
+       "low": 14035.952276645803,
+       "high": 26727.561720555204
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "strong",
+   "seed": 1,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 19258.33747990974,
+     "two_step": {
+      "true_profit": 16910.251807825043,
+      "true_cost": 18458.225651847155,
+      "contacts": 23839,
+      "recommended": true,
+      "promised": {
+       "value": 13551.326607702693,
+       "low": 7978.3699228862415,
+       "high": 19124.283292519147
+      }
+     },
+     "profit_trained": {
+      "true_profit": 18485.882402333802,
+      "true_cost": 19427.449928773356,
+      "contacts": 22705,
+      "recommended": true,
+      "promised": {
+       "value": 15660.660668469636,
+       "low": 10324.00420084753,
+       "high": 20997.31713609174
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 38516.67495981948,
+     "two_step": {
+      "true_profit": 22232.46895123717,
+      "true_cost": 36938.225966247046,
+      "contacts": 42380,
+      "recommended": true,
+      "promised": {
+       "value": 19795.982953353854,
+       "low": 13223.986766852313,
+       "high": 26367.979139855397
+      }
+     },
+     "profit_trained": {
+      "true_profit": 22580.889702279528,
+      "true_cost": 38357.56640226073,
+      "contacts": 43715,
+      "recommended": true,
+      "promised": {
+       "value": 18759.941531879635,
+       "low": 12227.824440439103,
+       "high": 25292.05862332017
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 57775.012439729224,
+     "two_step": {
+      "true_profit": 21826.85323044496,
+      "true_cost": 55032.75223191144,
+      "contacts": 56632,
+      "recommended": true,
+      "promised": {
+       "value": 19570.862135360643,
+       "low": 12493.053894474484,
+       "high": 26648.670376246802
+      }
+     },
+     "profit_trained": {
+      "true_profit": 21875.457642443733,
+      "true_cost": 47036.62655745237,
+      "contacts": 51853,
+      "recommended": true,
+      "promised": {
+       "value": 18755.54430437812,
+       "low": 11836.342845444004,
+       "high": 25674.745763312236
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "strong",
+   "seed": 2,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 19241.208959211246,
+     "two_step": {
+      "true_profit": 16480.339977511176,
+      "true_cost": 18843.45101942651,
+      "contacts": 21322,
+      "recommended": true,
+      "promised": {
+       "value": 10776.174100197826,
+       "low": 5393.4214539999775,
+       "high": 16158.926746395675
+      }
+     },
+     "profit_trained": {
+      "true_profit": 18581.647285454022,
+      "true_cost": 19900.52521660961,
+      "contacts": 21650,
+      "recommended": true,
+      "promised": {
+       "value": 15726.886637169368,
+       "low": 10767.958464975267,
+       "high": 20685.81480936347
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 38482.41791842249,
+     "two_step": {
+      "true_profit": 21443.92695484112,
+      "true_cost": 37645.97078800861,
+      "contacts": 37008,
+      "recommended": true,
+      "promised": {
+       "value": 15172.392299243465,
+       "low": 8865.051908117222,
+       "high": 21479.732690369707
+      }
+     },
+     "profit_trained": {
+      "true_profit": 22344.77023515279,
+      "true_cost": 39021.934845291755,
+      "contacts": 39064,
+      "recommended": true,
+      "promised": {
+       "value": 18913.807673826013,
+       "low": 12828.836685307962,
+       "high": 24998.778662344066
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 57723.62687763374,
+     "two_step": {
+      "true_profit": 21180.204064981335,
+      "true_cost": 51207.7811973002,
+      "contacts": 45952,
+      "recommended": true,
+      "promised": {
+       "value": 13791.775036270681,
+       "low": 7094.461061245321,
+       "high": 20489.08901129604
+      }
+     },
+     "profit_trained": {
+      "true_profit": 22430.206271420007,
+      "true_cost": 41039.152864932184,
+      "contacts": 40541,
+      "recommended": true,
+      "promised": {
+       "value": 17054.67617194464,
+       "low": 10878.858164134246,
+       "high": 23230.494179755035
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "strong",
+   "seed": 3,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 19281.945626254983,
+     "two_step": {
+      "true_profit": 16353.221144469819,
+      "true_cost": 18287.335216857296,
+      "contacts": 21196,
+      "recommended": true,
+      "promised": {
+       "value": 18053.133262791365,
+       "low": 12041.008034838163,
+       "high": 24065.258490744567
+      }
+     },
+     "profit_trained": {
+      "true_profit": 18802.670641551787,
+      "true_cost": 19075.863380112474,
+      "contacts": 22154,
+      "recommended": true,
+      "promised": {
+       "value": 21038.855153544053,
+       "low": 15111.42286191203,
+       "high": 26966.287445176073
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 38563.891252509966,
+     "two_step": {
+      "true_profit": 21743.891515414936,
+      "true_cost": 36858.027472239766,
+      "contacts": 38201,
+      "recommended": true,
+      "promised": {
+       "value": 25079.720662942433,
+       "low": 18196.26136392196,
+       "high": 31963.179961962906
+      }
+     },
+     "profit_trained": {
+      "true_profit": 23958.550627800585,
+      "true_cost": 38367.05052092724,
+      "contacts": 40400,
+      "recommended": true,
+      "promised": {
+       "value": 27296.7887040164,
+       "low": 20592.893664753665,
+       "high": 34000.683743279136
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 57845.83687876495,
+     "two_step": {
+      "true_profit": 21461.674912029266,
+      "true_cost": 54520.844693666215,
+      "contacts": 51017,
+      "recommended": true,
+      "promised": {
+       "value": 26025.451622575187,
+       "low": 18695.041701481845,
+       "high": 33355.86154366852
+      }
+     },
+     "profit_trained": {
+      "true_profit": 23609.43105274138,
+      "true_cost": 50636.40987126336,
+      "contacts": 49047,
+      "recommended": true,
+      "promised": {
+       "value": 27296.762809609427,
+       "low": 20312.152186959574,
+       "high": 34281.37343225928
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "strong",
+   "seed": 4,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 19238.663495088273,
+     "two_step": {
+      "true_profit": 17306.258985551212,
+      "true_cost": 18810.240743145085,
+      "contacts": 21928,
+      "recommended": true,
+      "promised": {
+       "value": 13136.966549919449,
+       "low": 7633.925101032948,
+       "high": 18640.007998805948
+      }
+     },
+     "profit_trained": {
+      "true_profit": 19416.876312701977,
+      "true_cost": 19791.05472168865,
+      "contacts": 21594,
+      "recommended": true,
+      "promised": {
+       "value": 19351.4942285528,
+       "low": 13911.968507931011,
+       "high": 24791.01994917459
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 38477.326990176545,
+     "two_step": {
+      "true_profit": 22642.801936873184,
+      "true_cost": 37586.88240136315,
+      "contacts": 39148,
+      "recommended": true,
+      "promised": {
+       "value": 18601.816802106438,
+       "low": 12127.67819916599,
+       "high": 25075.95540504689
+      }
+     },
+     "profit_trained": {
+      "true_profit": 24168.242732007817,
+      "true_cost": 39016.35710421881,
+      "contacts": 40464,
+      "recommended": true,
+      "promised": {
+       "value": 25856.770904341964,
+       "low": 19445.31478100016,
+       "high": 32268.227027683766
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 57715.99048526482,
+     "two_step": {
+      "true_profit": 21956.142837758605,
+      "true_cost": 55700.660053268904,
+      "contacts": 52119,
+      "recommended": true,
+      "promised": {
+       "value": 20454.001008000403,
+       "low": 13496.582164901349,
+       "high": 27411.419851099454
+      }
+     },
+     "profit_trained": {
+      "true_profit": 23923.812210172804,
+      "true_cost": 48980.156374474645,
+      "contacts": 48424,
+      "recommended": true,
+      "promised": {
+       "value": 25800.239344710764,
+       "low": 19112.29891215484,
+       "high": 32488.179777266683
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "weak",
+   "seed": 0,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 15456.871002524234,
+     "two_step": {
+      "true_profit": -680.5175333199637,
+      "true_cost": 4482.731059278116,
+      "contacts": 10704,
+      "recommended": false,
+      "promised": {
+       "value": -4200.867913605158,
+       "low": -8222.831816260503,
+       "high": -178.90401094981314
+      }
+     },
+     "profit_trained": {
+      "true_profit": -703.4797768293458,
+      "true_cost": 6541.861154543811,
+      "contacts": 11097,
+      "recommended": false,
+      "promised": {
+       "value": -2087.800608890749,
+       "low": -5919.34564489757,
+       "high": 1743.7444271160723
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 30913.74200504847,
+     "two_step": {
+      "true_profit": -680.5175333199637,
+      "true_cost": 4482.731059278116,
+      "contacts": 10704,
+      "recommended": false,
+      "promised": {
+       "value": -4200.867913605158,
+       "low": -8222.831816260503,
+       "high": -178.90401094981314
+      }
+     },
+     "profit_trained": {
+      "true_profit": -703.4797768293458,
+      "true_cost": 6541.861154543811,
+      "contacts": 11097,
+      "recommended": false,
+      "promised": {
+       "value": -2087.800608890749,
+       "low": -5919.34564489757,
+       "high": 1743.7444271160723
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 46370.613007572705,
+     "two_step": {
+      "true_profit": -680.5175333199637,
+      "true_cost": 4482.731059278116,
+      "contacts": 10704,
+      "recommended": false,
+      "promised": {
+       "value": -4200.867913605158,
+       "low": -8222.831816260503,
+       "high": -178.90401094981314
+      }
+     },
+     "profit_trained": {
+      "true_profit": -703.4797768293458,
+      "true_cost": 6541.861154543811,
+      "contacts": 11097,
+      "recommended": false,
+      "promised": {
+       "value": -2087.800608890749,
+       "low": -5919.34564489757,
+       "high": 1743.7444271160723
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "weak",
+   "seed": 1,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 15481.822512532211,
+     "two_step": {
+      "true_profit": -1678.769310129971,
+      "true_cost": 5507.295028586819,
+      "contacts": 12848,
+      "recommended": false,
+      "promised": {
+       "value": -4736.076031575367,
+       "low": -9026.4649644651,
+       "high": -445.68709868563275
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2207.257947830666,
+      "true_cost": 9717.76404193212,
+      "contacts": 14960,
+      "recommended": false,
+      "promised": {
+       "value": -4461.393094338203,
+       "low": -9156.2340957005,
+       "high": 233.44790702409455
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 30963.645025064423,
+     "two_step": {
+      "true_profit": -1678.769310129971,
+      "true_cost": 5507.295028586819,
+      "contacts": 12848,
+      "recommended": false,
+      "promised": {
+       "value": -4736.076031575367,
+       "low": -9026.4649644651,
+       "high": -445.68709868563275
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2207.257947830666,
+      "true_cost": 9717.76404193212,
+      "contacts": 14960,
+      "recommended": false,
+      "promised": {
+       "value": -4461.393094338203,
+       "low": -9156.2340957005,
+       "high": 233.44790702409455
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 46445.46753759663,
+     "two_step": {
+      "true_profit": -1678.769310129971,
+      "true_cost": 5507.295028586819,
+      "contacts": 12848,
+      "recommended": false,
+      "promised": {
+       "value": -4736.076031575367,
+       "low": -9026.4649644651,
+       "high": -445.68709868563275
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2207.257947830666,
+      "true_cost": 9717.76404193212,
+      "contacts": 14960,
+      "recommended": false,
+      "promised": {
+       "value": -4461.393094338203,
+       "low": -9156.2340957005,
+       "high": 233.44790702409455
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "weak",
+   "seed": 2,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 15487.41220213435,
+     "two_step": {
+      "true_profit": -3728.499009012289,
+      "true_cost": 8039.704032318228,
+      "contacts": 17624,
+      "recommended": false,
+      "promised": {
+       "value": -925.8346825940126,
+       "low": -6115.232914093789,
+       "high": 4263.563548905765
+      }
+     },
+     "profit_trained": {
+      "true_profit": -3025.5257070157854,
+      "true_cost": 8011.757373554391,
+      "contacts": 14397,
+      "recommended": false,
+      "promised": {
+       "value": 894.032546449884,
+       "low": -4133.241493615388,
+       "high": 5921.306586515157
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 30974.8244042687,
+     "two_step": {
+      "true_profit": -3728.499009012289,
+      "true_cost": 8039.704032318228,
+      "contacts": 17624,
+      "recommended": false,
+      "promised": {
+       "value": -925.8346825940126,
+       "low": -6115.232914093789,
+       "high": 4263.563548905765
+      }
+     },
+     "profit_trained": {
+      "true_profit": -3025.5257070157854,
+      "true_cost": 8011.757373554391,
+      "contacts": 14397,
+      "recommended": false,
+      "promised": {
+       "value": 894.032546449884,
+       "low": -4133.241493615388,
+       "high": 5921.306586515157
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 46462.23660640305,
+     "two_step": {
+      "true_profit": -3728.499009012289,
+      "true_cost": 8039.704032318228,
+      "contacts": 17624,
+      "recommended": false,
+      "promised": {
+       "value": -925.8346825940126,
+       "low": -6115.232914093789,
+       "high": 4263.563548905765
+      }
+     },
+     "profit_trained": {
+      "true_profit": -3025.5257070157854,
+      "true_cost": 8011.757373554391,
+      "contacts": 14397,
+      "recommended": false,
+      "promised": {
+       "value": 894.032546449884,
+       "low": -4133.241493615388,
+       "high": 5921.306586515157
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "weak",
+   "seed": 3,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 15457.656432149082,
+     "two_step": {
+      "true_profit": -1329.6820996517317,
+      "true_cost": 4505.866390425981,
+      "contacts": 9435,
+      "recommended": false,
+      "promised": {
+       "value": -7184.56774427594,
+       "low": -11534.944764446891,
+       "high": -2834.190724104988
+      }
+     },
+     "profit_trained": {
+      "true_profit": -1509.7230384501972,
+      "true_cost": 6100.000949385509,
+      "contacts": 9158,
+      "recommended": false,
+      "promised": {
+       "value": -3766.8677972514934,
+       "low": -8171.650523953179,
+       "high": 637.9149294501924
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 30915.312864298165,
+     "two_step": {
+      "true_profit": -1329.6820996517317,
+      "true_cost": 4505.866390425981,
+      "contacts": 9435,
+      "recommended": false,
+      "promised": {
+       "value": -7184.56774427594,
+       "low": -11534.944764446891,
+       "high": -2834.190724104988
+      }
+     },
+     "profit_trained": {
+      "true_profit": -1509.7230384501972,
+      "true_cost": 6100.000949385509,
+      "contacts": 9158,
+      "recommended": false,
+      "promised": {
+       "value": -3766.8677972514934,
+       "low": -8171.650523953179,
+       "high": 637.9149294501924
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 46372.96929644725,
+     "two_step": {
+      "true_profit": -1329.6820996517317,
+      "true_cost": 4505.866390425981,
+      "contacts": 9435,
+      "recommended": false,
+      "promised": {
+       "value": -7184.56774427594,
+       "low": -11534.944764446891,
+       "high": -2834.190724104988
+      }
+     },
+     "profit_trained": {
+      "true_profit": -1509.7230384501972,
+      "true_cost": 6100.000949385509,
+      "contacts": 9158,
+      "recommended": false,
+      "promised": {
+       "value": -3766.8677972514934,
+       "low": -8171.650523953179,
+       "high": 637.9149294501924
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "weak",
+   "seed": 4,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 15498.880543990952,
+     "two_step": {
+      "true_profit": -2894.9398963976055,
+      "true_cost": 5377.388492550143,
+      "contacts": 13461,
+      "recommended": false,
+      "promised": {
+       "value": 363.33041053287207,
+       "low": -4003.6462046466304,
+       "high": 4730.3070257123745
+      }
+     },
+     "profit_trained": {
+      "true_profit": -1785.288457731207,
+      "true_cost": 5877.688257355041,
+      "contacts": 10261,
+      "recommended": false,
+      "promised": {
+       "value": -1238.1593293127694,
+       "low": -5391.800369475275,
+       "high": 2915.481710849737
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 30997.761087981904,
+     "two_step": {
+      "true_profit": -2894.9398963976055,
+      "true_cost": 5377.388492550143,
+      "contacts": 13461,
+      "recommended": false,
+      "promised": {
+       "value": 363.33041053287207,
+       "low": -4003.6462046466304,
+       "high": 4730.3070257123745
+      }
+     },
+     "profit_trained": {
+      "true_profit": -1785.288457731207,
+      "true_cost": 5877.688257355041,
+      "contacts": 10261,
+      "recommended": false,
+      "promised": {
+       "value": -1238.1593293127694,
+       "low": -5391.800369475275,
+       "high": 2915.481710849737
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 46496.64163197286,
+     "two_step": {
+      "true_profit": -2894.9398963976055,
+      "true_cost": 5377.388492550143,
+      "contacts": 13461,
+      "recommended": false,
+      "promised": {
+       "value": 363.33041053287207,
+       "low": -4003.6462046466304,
+       "high": 4730.3070257123745
+      }
+     },
+     "profit_trained": {
+      "true_profit": -1785.288457731207,
+      "true_cost": 5877.688257355041,
+      "contacts": 10261,
+      "recommended": false,
+      "promised": {
+       "value": -1238.1593293127694,
+       "low": -5391.800369475275,
+       "high": 2915.481710849737
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "no_effect",
+   "seed": 0,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 13867.716896812555,
+     "two_step": {
+      "true_profit": 0.0,
+      "true_cost": 0.0,
+      "contacts": 0,
+      "recommended": false,
+      "promised": {
+       "value": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "profit_trained": {
+      "true_profit": -1753.825664618308,
+      "true_cost": 1753.825664618308,
+      "contacts": 2758,
+      "recommended": false,
+      "promised": {
+       "value": -6413.614079797517,
+       "low": -9371.170039741535,
+       "high": -3456.0581198534974
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 27735.43379362511,
+     "two_step": {
+      "true_profit": 0.0,
+      "true_cost": 0.0,
+      "contacts": 0,
+      "recommended": false,
+      "promised": {
+       "value": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "profit_trained": {
+      "true_profit": -1753.825664618308,
+      "true_cost": 1753.825664618308,
+      "contacts": 2758,
+      "recommended": false,
+      "promised": {
+       "value": -6413.614079797517,
+       "low": -9371.170039741535,
+       "high": -3456.0581198534974
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 41603.150690437666,
+     "two_step": {
+      "true_profit": 0.0,
+      "true_cost": 0.0,
+      "contacts": 0,
+      "recommended": false,
+      "promised": {
+       "value": 0.0,
+       "low": 0.0,
+       "high": 0.0
+      }
+     },
+     "profit_trained": {
+      "true_profit": -1753.825664618308,
+      "true_cost": 1753.825664618308,
+      "contacts": 2758,
+      "recommended": false,
+      "promised": {
+       "value": -6413.614079797517,
+       "low": -9371.170039741535,
+       "high": -3456.0581198534974
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "no_effect",
+   "seed": 1,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 13866.89503281176,
+     "two_step": {
+      "true_profit": -1.855747843074921,
+      "true_cost": 1.855747843074921,
+      "contacts": 10,
+      "recommended": false,
+      "promised": {
+       "value": 98.32781513410627,
+       "low": -378.21016553002397,
+       "high": 574.8657957982365
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2543.0940319868314,
+      "true_cost": 2543.0940319868314,
+      "contacts": 3866,
+      "recommended": false,
+      "promised": {
+       "value": -2104.7243167254974,
+       "low": -5170.093386969278,
+       "high": 960.6447535182837
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 27733.79006562352,
+     "two_step": {
+      "true_profit": -1.855747843074921,
+      "true_cost": 1.855747843074921,
+      "contacts": 10,
+      "recommended": false,
+      "promised": {
+       "value": 98.32781513410627,
+       "low": -378.21016553002397,
+       "high": 574.8657957982365
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2543.0940319868314,
+      "true_cost": 2543.0940319868314,
+      "contacts": 3866,
+      "recommended": false,
+      "promised": {
+       "value": -2104.7243167254974,
+       "low": -5170.093386969278,
+       "high": 960.6447535182837
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 41600.68509843528,
+     "two_step": {
+      "true_profit": -1.855747843074921,
+      "true_cost": 1.855747843074921,
+      "contacts": 10,
+      "recommended": false,
+      "promised": {
+       "value": 98.32781513410627,
+       "low": -378.21016553002397,
+       "high": 574.8657957982365
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2543.0940319868314,
+      "true_cost": 2543.0940319868314,
+      "contacts": 3866,
+      "recommended": false,
+      "promised": {
+       "value": -2104.7243167254974,
+       "low": -5170.093386969278,
+       "high": 960.6447535182837
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "no_effect",
+   "seed": 2,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 13877.22690241631,
+     "two_step": {
+      "true_profit": -6.1963664035719725,
+      "true_cost": 6.1963664035719725,
+      "contacts": 41,
+      "recommended": false,
+      "promised": {
+       "value": -351.7385804320597,
+       "low": -860.5036566800652,
+       "high": 157.02649581594588
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2528.630559371727,
+      "true_cost": 2528.630559371727,
+      "contacts": 3792,
+      "recommended": false,
+      "promised": {
+       "value": -3793.3178427280936,
+       "low": -6996.731344436598,
+       "high": -589.9043410195898
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 27754.45380483262,
+     "two_step": {
+      "true_profit": -6.1963664035719725,
+      "true_cost": 6.1963664035719725,
+      "contacts": 41,
+      "recommended": false,
+      "promised": {
+       "value": -351.7385804320597,
+       "low": -860.5036566800652,
+       "high": 157.02649581594588
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2528.630559371727,
+      "true_cost": 2528.630559371727,
+      "contacts": 3792,
+      "recommended": false,
+      "promised": {
+       "value": -3793.3178427280936,
+       "low": -6996.731344436598,
+       "high": -589.9043410195898
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 41631.68070724893,
+     "two_step": {
+      "true_profit": -6.1963664035719725,
+      "true_cost": 6.1963664035719725,
+      "contacts": 41,
+      "recommended": false,
+      "promised": {
+       "value": -351.7385804320597,
+       "low": -860.5036566800652,
+       "high": 157.02649581594588
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2528.630559371727,
+      "true_cost": 2528.630559371727,
+      "contacts": 3792,
+      "recommended": false,
+      "promised": {
+       "value": -3793.3178427280936,
+       "low": -6996.731344436598,
+       "high": -589.9043410195898
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "no_effect",
+   "seed": 3,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 13838.883962416687,
+     "two_step": {
+      "true_profit": -17.03140625088925,
+      "true_cost": 17.03140625088925,
+      "contacts": 28,
+      "recommended": false,
+      "promised": {
+       "value": -104.16828426836051,
+       "low": -483.5873568155123,
+       "high": 275.2507882787913
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2347.0862492126053,
+      "true_cost": 2347.0862492126053,
+      "contacts": 3648,
+      "recommended": false,
+      "promised": {
+       "value": -5727.735690170452,
+       "low": -8755.913099851467,
+       "high": -2699.558280489438
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 27677.767924833373,
+     "two_step": {
+      "true_profit": -17.03140625088925,
+      "true_cost": 17.03140625088925,
+      "contacts": 28,
+      "recommended": false,
+      "promised": {
+       "value": -104.16828426836051,
+       "low": -483.5873568155123,
+       "high": 275.2507882787913
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2347.0862492126053,
+      "true_cost": 2347.0862492126053,
+      "contacts": 3648,
+      "recommended": false,
+      "promised": {
+       "value": -5727.735690170452,
+       "low": -8755.913099851467,
+       "high": -2699.558280489438
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 41516.65188725006,
+     "two_step": {
+      "true_profit": -17.03140625088925,
+      "true_cost": 17.03140625088925,
+      "contacts": 28,
+      "recommended": false,
+      "promised": {
+       "value": -104.16828426836051,
+       "low": -483.5873568155123,
+       "high": 275.2507882787913
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2347.0862492126053,
+      "true_cost": 2347.0862492126053,
+      "contacts": 3648,
+      "recommended": false,
+      "promised": {
+       "value": -5727.735690170452,
+       "low": -8755.913099851467,
+       "high": -2699.558280489438
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "no_effect",
+   "seed": 4,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 13854.497588140117,
+     "two_step": {
+      "true_profit": -3.768897276491045,
+      "true_cost": 3.768897276491045,
+      "contacts": 35,
+      "recommended": false,
+      "promised": {
+       "value": -616.6778129548258,
+       "low": -1629.512097599291,
+       "high": 396.1564716896396
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2100.3486474437664,
+      "true_cost": 2100.3486474437664,
+      "contacts": 3433,
+      "recommended": false,
+      "promised": {
+       "value": -4293.139882364928,
+       "low": -7388.5897190412625,
+       "high": -1197.6900456885928
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 27708.995176280234,
+     "two_step": {
+      "true_profit": -3.768897276491045,
+      "true_cost": 3.768897276491045,
+      "contacts": 35,
+      "recommended": false,
+      "promised": {
+       "value": -616.6778129548258,
+       "low": -1629.512097599291,
+       "high": 396.1564716896396
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2100.3486474437664,
+      "true_cost": 2100.3486474437664,
+      "contacts": 3433,
+      "recommended": false,
+      "promised": {
+       "value": -4293.139882364928,
+       "low": -7388.5897190412625,
+       "high": -1197.6900456885928
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 41563.49276442035,
+     "two_step": {
+      "true_profit": -3.768897276491045,
+      "true_cost": 3.768897276491045,
+      "contacts": 35,
+      "recommended": false,
+      "promised": {
+       "value": -616.6778129548258,
+       "low": -1629.512097599291,
+       "high": 396.1564716896396
+      }
+     },
+     "profit_trained": {
+      "true_profit": -2100.3486474437664,
+      "true_cost": 2100.3486474437664,
+      "contacts": 3433,
+      "recommended": false,
+      "promised": {
+       "value": -4293.139882364928,
+       "low": -7388.5897190412625,
+       "high": -1197.6900456885928
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "noisy",
+   "seed": 0,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 19311.350995252535,
+     "two_step": {
+      "true_profit": 1945.5746096935368,
+      "true_cost": 17617.99257706748,
+      "contacts": 24516,
+      "recommended": false,
+      "promised": {
+       "value": 1535.1674649509725,
+       "low": -11199.825044739333,
+       "high": 14270.159974641278
+      }
+     },
+     "profit_trained": {
+      "true_profit": 4749.985049838009,
+      "true_cost": 19403.40423478371,
+      "contacts": 20899,
+      "recommended": false,
+      "promised": {
+       "value": 7979.825437943189,
+       "low": -2138.0329872308575,
+       "high": 18097.683863117236
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 38622.70199050507,
+     "two_step": {
+      "true_profit": 3311.055490991007,
+      "true_cost": 35596.17660353107,
+      "contacts": 43030,
+      "recommended": false,
+      "promised": {
+       "value": 5946.129467894323,
+       "low": -8466.313807895218,
+       "high": 20358.572743683864
+      }
+     },
+     "profit_trained": {
+      "true_profit": 5557.0007389818575,
+      "true_cost": 35592.63751285785,
+      "contacts": 34635,
+      "recommended": false,
+      "promised": {
+       "value": 11010.077777348393,
+       "low": -951.5028801606137,
+       "high": 22971.6584348574
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 57934.052985757604,
+     "two_step": {
+      "true_profit": 2178.278347989388,
+      "true_cost": 53473.02858814152,
+      "contacts": 57638,
+      "recommended": false,
+      "promised": {
+       "value": 3696.105954574507,
+       "low": -11594.07781230085,
+       "high": 18986.289721449866
+      }
+     },
+     "profit_trained": {
+      "true_profit": 5557.0007389818575,
+      "true_cost": 35592.63751285785,
+      "contacts": 34635,
+      "recommended": false,
+      "promised": {
+       "value": 11010.077777348393,
+       "low": -951.5028801606137,
+       "high": 22971.6584348574
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "noisy",
+   "seed": 1,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 19325.445302562723,
+     "two_step": {
+      "true_profit": 6253.333911178804,
+      "true_cost": 16858.172877725337,
+      "contacts": 23768,
+      "recommended": false,
+      "promised": {
+       "value": 4903.454817598262,
+       "low": -9107.28381139038,
+       "high": 18914.1934465869
+      }
+     },
+     "profit_trained": {
+      "true_profit": 10020.363073357646,
+      "true_cost": 19568.346516996233,
+      "contacts": 22144,
+      "recommended": false,
+      "promised": {
+       "value": 8576.729156421146,
+       "low": -2496.4502398559657,
+       "high": 19649.90855269826
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 38650.890605125445,
+     "two_step": {
+      "true_profit": 7569.737267612637,
+      "true_cost": 34567.997995051504,
+      "contacts": 44046,
+      "recommended": false,
+      "promised": {
+       "value": 8195.512534991998,
+       "low": -7780.822993518678,
+       "high": 24171.848063502675
+      }
+     },
+     "profit_trained": {
+      "true_profit": 11355.495332470864,
+      "true_cost": 36656.16073298594,
+      "contacts": 39413,
+      "recommended": false,
+      "promised": {
+       "value": 9094.617408124632,
+       "low": -3538.624107146264,
+       "high": 21727.858923395528
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 57976.33590768817,
+     "two_step": {
+      "true_profit": 6123.953714891365,
+      "true_cost": 52608.951692810166,
+      "contacts": 60650,
+      "recommended": false,
+      "promised": {
+       "value": 4999.900612029644,
+       "low": -11806.564756524474,
+       "high": 21806.365980583763
+      }
+     },
+     "profit_trained": {
+      "true_profit": 11355.495332470864,
+      "true_cost": 36656.16073298594,
+      "contacts": 39413,
+      "recommended": false,
+      "promised": {
+       "value": 9094.617408124632,
+       "low": -3538.624107146264,
+       "high": 21727.858923395528
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "noisy",
+   "seed": 2,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 19323.74676343266,
+     "two_step": {
+      "true_profit": 1980.37005541148,
+      "true_cost": 16222.638701377191,
+      "contacts": 25623,
+      "recommended": false,
+      "promised": {
+       "value": 4407.898683811204,
+       "low": -9157.781034144165,
+       "high": 17973.578401766576
+      }
+     },
+     "profit_trained": {
+      "true_profit": 6180.721219482917,
+      "true_cost": 18248.02366501274,
+      "contacts": 23106,
+      "recommended": true,
+      "promised": {
+       "value": 17805.467552701703,
+       "low": 6057.087654930685,
+       "high": 29553.847450472727
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 38647.49352686532,
+     "two_step": {
+      "true_profit": 2703.851546115229,
+      "true_cost": 33596.63991119264,
+      "contacts": 45545,
+      "recommended": false,
+      "promised": {
+       "value": 15507.283473707337,
+       "low": -225.94789754360744,
+       "high": 31240.514844958278
+      }
+     },
+     "profit_trained": {
+      "true_profit": 7337.893582528008,
+      "true_cost": 36344.448418146494,
+      "contacts": 40579,
+      "recommended": true,
+      "promised": {
+       "value": 18563.825783460314,
+       "low": 4653.255522601449,
+       "high": 32474.396044319175
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 57971.24029029798,
+     "two_step": {
+      "true_profit": 1598.586773544685,
+      "true_cost": 51129.05419096036,
+      "contacts": 59981,
+      "recommended": false,
+      "promised": {
+       "value": 15981.439735677926,
+       "low": -470.78675450131226,
+       "high": 32433.666225857167
+      }
+     },
+     "profit_trained": {
+      "true_profit": 7303.485220795542,
+      "true_cost": 37042.803796581116,
+      "contacts": 41160,
+      "recommended": true,
+      "promised": {
+       "value": 18559.75241299757,
+       "low": 4636.959789960049,
+       "high": 32482.54503603509
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "noisy",
+   "seed": 3,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 19240.0581565521,
+     "two_step": {
+      "true_profit": 6832.747962618976,
+      "true_cost": 16597.94617901379,
+      "contacts": 20356,
+      "recommended": false,
+      "promised": {
+       "value": 3658.0968422485907,
+       "low": -9178.884881441207,
+       "high": 16495.078565938387
+      }
+     },
+     "profit_trained": {
+      "true_profit": 10028.537582909448,
+      "true_cost": 18329.499313075437,
+      "contacts": 21716,
+      "recommended": false,
+      "promised": {
+       "value": 11449.320060692527,
+       "low": -96.06699593056601,
+       "high": 22994.707117315622
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 38480.1163131042,
+     "two_step": {
+      "true_profit": 8812.276992713705,
+      "true_cost": 33753.95246011185,
+      "contacts": 35045,
+      "recommended": false,
+      "promised": {
+       "value": 4563.708323679213,
+       "low": -9996.110591605679,
+       "high": 19123.527238964107
+      }
+     },
+     "profit_trained": {
+      "true_profit": 11778.199090609362,
+      "true_cost": 33438.44196051426,
+      "contacts": 34295,
+      "recommended": false,
+      "promised": {
+       "value": 8390.757838695858,
+       "low": -4482.366935654917,
+       "high": 21263.88261304663
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 57720.1744696563,
+     "two_step": {
+      "true_profit": 8269.403503808126,
+      "true_cost": 47161.156220707606,
+      "contacts": 44948,
+      "recommended": false,
+      "promised": {
+       "value": 2316.9498691692033,
+       "low": -13248.846394744334,
+       "high": 17882.74613308274
+      }
+     },
+     "profit_trained": {
+      "true_profit": 11778.199090609362,
+      "true_cost": 33438.44196051426,
+      "contacts": 34295,
+      "recommended": false,
+      "promised": {
+       "value": 8390.757838695858,
+       "low": -4482.366935654917,
+       "high": 21263.88261304663
+      }
+     }
+    }
+   ]
+  },
+  {
+   "world": "noisy",
+   "seed": 4,
+   "runs": [
+    {
+     "spend": 0.25,
+     "budget_eur": 19250.118548058563,
+     "two_step": {
+      "true_profit": 3551.885039481438,
+      "true_cost": 16526.602865650428,
+      "contacts": 24339,
+      "recommended": false,
+      "promised": {
+       "value": 7919.307001693307,
+       "low": -5152.603403460426,
+       "high": 20991.21740684704
+      }
+     },
+     "profit_trained": {
+      "true_profit": 8102.849708940042,
+      "true_cost": 18207.58291127555,
+      "contacts": 22853,
+      "recommended": false,
+      "promised": {
+       "value": 10213.591901161471,
+       "low": -1532.4122990542228,
+       "high": 21959.596101377167
+      }
+     }
+    },
+    {
+     "spend": 0.5,
+     "budget_eur": 38500.237096117125,
+     "two_step": {
+      "true_profit": 4666.541964339588,
+      "true_cost": 33849.63949603877,
+      "contacts": 40638,
+      "recommended": false,
+      "promised": {
+       "value": 4458.945434879164,
+       "low": -10444.232228031511,
+       "high": 19362.123097789838
+      }
+     },
+     "profit_trained": {
+      "true_profit": 9512.427614648688,
+      "true_cost": 36446.906804445825,
+      "contacts": 38464,
+      "recommended": false,
+      "promised": {
+       "value": 10405.139803995284,
+       "low": -2759.425470245061,
+       "high": 23569.705078235627
+      }
+     }
+    },
+    {
+     "spend": 0.75,
+     "budget_eur": 57750.35564417569,
+     "two_step": {
+      "true_profit": 3154.138454119343,
+      "true_cost": 51265.13830213241,
+      "contacts": 52751,
+      "recommended": false,
+      "promised": {
+       "value": 4745.930892336748,
+       "low": -11022.95488425751,
+       "high": 20514.816668931006
+      }
+     },
+     "profit_trained": {
+      "true_profit": 9512.427614648688,
+      "true_cost": 36446.906804445825,
+      "contacts": 38464,
+      "recommended": false,
+      "promised": {
+       "value": 10405.139803995284,
+       "low": -2759.425470245061,
+       "high": 23569.705078235627
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -138,9 +138,20 @@ def coupons() -> str:
     return markdown(header, rows)
 
 
+def fairness() -> str:
+    """Share of each age group and region that receives a voucher in the simulated shop."""
+    mix = load("simulator_gaps")["runs"][0]["mix"]
+    rows = [
+        [title, name, f"{100 * (1 - shares[0]):.1f}%"]
+        for key, title in (("age", "Age"), ("region", "Region"))
+        for name, shares in mix[key].items()
+    ]
+    return markdown(["", "Group", "Receives a voucher"], rows)
+
+
 TABLES = {
     f.__name__: f
-    for f in (effect_models, final_test, final_validation, worlds, profit_worlds, coupons)
+    for f in (effect_models, final_test, final_validation, worlds, profit_worlds, coupons, fairness)
 }
 MARK = re.compile(r"(<!-- table:(\w+) -->\n).*?(<!-- /table -->)", re.S)
 
