@@ -1,0 +1,30 @@
+name: hillstrom
+layer: Real e-mails (Hillstrom). A small dataset for automated tests.
+source: hillstrom
+derive:                           # Spark SQL expressions that turn text into numbers
+  mens: cast(mens as int)
+  womens: cast(womens as int)
+  newbie: cast(newbie as int)
+  recency: cast(recency as int)
+  history: cast(history as double)
+  zip_code: "case zip_code when 'Rural' then 0 when 'Surburban' then 1 when 'Urban' then 2 end"
+  channel: "case channel when 'Phone' then 0 when 'Web' then 1 when 'Multichannel' then 2 end"
+  treatment: "case segment when 'No E-Mail' then 0 when 'Mens E-Mail' then 1 when 'Womens E-Mail' then 2 end"
+  spend: cast(spend as double)
+features: [recency, history, mens, womens, zip_code, newbie, channel]
+treatment: treatment
+labels: [visit, conversion]
+extra: [spend]
+funnel: { conversion: visit }
+control_never: []
+split: { salt: discount-decision-engine-v1, train: 60, validation: 20, test: 20 }
+files_per_split: { train: 1, validation: 1, test: 1 }
+report: { group_feature: history, outcome: conversion, voucher_eur: 5.0 }
+expected:
+  rows: 64000
+  unique_feature_rows: null
+  treated_share: 0.667
+  rates:
+    - [0, visit, 0.1062, 0.0001]
+    - [1, visit, 0.1828, 0.0001]
+    - [2, visit, 0.1514, 0.0001]

@@ -1,0 +1,23 @@
+name: criteo
+layer: Real ads (Criteo uplift v2.1). No vouchers, prices or euros.
+source: criteo
+features: [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11]
+treatment: treatment
+labels: [visit, conversion, exposure]
+funnel: { conversion: visit }     # a conversion needs a visit
+control_never: [exposure]         # the control group must never see an ad
+split: { salt: discount-decision-engine-v1, train: 60, validation: 20, test: 20 }
+files_per_split: { train: 12, validation: 4, test: 4 }
+report:
+  group_feature: f0
+  outcome: conversion
+  voucher_eur: 5.0                # an assumption, used only to illustrate the query
+expected:
+  rows: 13979592
+  unique_feature_rows: 11859441
+  treated_share: 0.850
+  rates:                          # treatment group, label, rate, tolerance
+    - [1, visit, 0.0485, 0.00006]
+    - [0, visit, 0.0382, 0.00006]
+    - [1, conversion, 0.00309, 0.000006]
+    - [0, conversion, 0.00194, 0.000006]
