@@ -61,16 +61,13 @@ def _gain(curve: tuple[np.ndarray, np.ndarray]) -> float:
 def qini_score(y: np.ndarray, score: np.ndarray, t: np.ndarray) -> float:
     """Area between the Qini curve and random targeting, as a share of the best possible area."""
     y, t = y.astype(np.float64), t.astype(np.float64)
-    return _gain(qini_curve(y, score, t)) / _gain(qini_curve(y, y * t - y * (1 - t), t))
+    return _gain(qini_curve(y, score, t)) / best_gains(y, t)[0]
 
 
 def auuc_score(y: np.ndarray, score: np.ndarray, t: np.ndarray) -> float:
     """The same idea for the uplift curve."""
     y, t = y.astype(np.float64), t.astype(np.float64)
-    control_buyers = np.sum((y == 1) & (t == 0))
-    treated_without = np.sum((y == 0) & (t == 1))
-    best = 2 * (y == t) + (y if control_buyers > treated_without else t)
-    return _gain(uplift_curve(y, score, t)) / _gain(uplift_curve(y, best, t))
+    return _gain(uplift_curve(y, score, t)) / best_gains(y, t)[1]
 
 
 @dataclass
@@ -85,13 +82,20 @@ class Events:
     rows: np.ndarray  # where the buyers are in the full table
     n_treated: int
     n_control: int
+    correction: np.ndarray | None = None  # propensity weight per buyer; None means 1
 
     @classmethod
-    def of(cls, y: np.ndarray, t: np.ndarray) -> Events:
+    def of(cls, y: np.ndarray, t: np.ndarray, propensity: np.ndarray | None = None) -> Events:
         rows = np.flatnonzero(y)
         treated = t > 0
         n1 = int(treated.sum())
-        return cls(treated[rows], rows, n1, len(t) - n1)
+        if propensity is None:
+            return cls(treated[rows], rows, n1, len(t) - n1)
+        # Weights with mean 1 in each group, so that the group sizes keep their meaning.
+        w = np.where(treated, 1 / propensity, 1 / (1 - propensity))
+        w[treated] /= w[treated].mean()
+        w[~treated] /= w[~treated].mean()
+        return cls(treated[rows], rows, n1, len(t) - n1, w[rows])
 
 
 @dataclass
@@ -115,6 +119,13 @@ class BudgetCurve:
     def customers_at_spend(self, spend: float) -> float:
         return float(np.interp(spend * self.redeemed[-1], self.redeemed, self.share))
 
+    def vouchers_per_extra_sale(self, spend: float) -> float:
+        """Vouchers redeemed for each extra purchase, up to this share of the full spend."""
+        reach = self.customers_at_spend(spend)
+        return float(
+            np.interp(reach, self.share, self.redeemed) / np.interp(reach, self.share, self.extra)
+        )
+
     def extra_kept_at_customers(self, share: float) -> float:
         return float(np.interp(share, self.share, self.extra) / self.extra[-1])
 
@@ -130,6 +141,8 @@ def budget_curve(
     place = np.minimum((position[events.rows] * GRID).astype(np.int64), GRID - 1)
     w = np.ones(len(place)) if weights is None else weights[:-2]
     n1, n0 = (events.n_treated, events.n_control) if weights is None else weights[-2:]
+    if events.correction is not None:
+        w = w * events.correction
     hit = events.treated
     buys1 = np.bincount(place[hit], w[hit], GRID) / n1
     buys0 = np.bincount(place[~hit], w[~hit], GRID) / n0
@@ -138,3 +151,44 @@ def budget_curve(
         np.r_[0, np.cumsum(buys1 - buys0)],
         np.r_[0, np.cumsum(buys1)],
     )
+
+
+@dataclass
+class RankedGroups:
+    """Counts in 1,000 equal groups of a ranking: enough for Qini, AUUC and their intervals."""
+
+    buyers1: np.ndarray
+    others1: np.ndarray
+    buyers0: np.ndarray
+    others0: np.ndarray
+
+    @classmethod
+    def of(cls, position: np.ndarray, y: np.ndarray, t: np.ndarray) -> RankedGroups:
+        group = np.minimum((position * GRID).astype(np.int64), GRID - 1)
+        cell = group * 4 + 2 * (t > 0) + (y > 0)
+        counts = np.bincount(cell, minlength=4 * GRID).reshape(GRID, 4).astype(np.float64)
+        return cls(counts[:, 3], counts[:, 2], counts[:, 1], counts[:, 0])
+
+    def resampled(self, rng: np.random.Generator) -> RankedGroups:
+        """Poisson resampling of customers makes every count a Poisson number."""
+        cells = (self.buyers1, self.others1, self.buyers0, self.others0)
+        return RankedGroups(*(rng.poisson(c).astype(np.float64) for c in cells))
+
+    def gains(self) -> tuple[float, float]:
+        """Unscaled Qini and uplift areas above random targeting."""
+        n1 = np.cumsum(self.buyers1 + self.others1)
+        n0 = np.cumsum(self.buyers0 + self.others0)
+        y1, y0 = np.cumsum(self.buyers1), np.cumsum(self.buyers0)
+        n = np.r_[0, n1 + n0]
+        qini = np.r_[0, y1 - y0 * _ratio(n1, n0)]
+        uplift = np.r_[0, (_ratio(y1, n1) - _ratio(y0, n0)) * (n1 + n0)]
+        return _gain((n, qini)), _gain((n, uplift))
+
+
+def best_gains(y: np.ndarray, t: np.ndarray) -> tuple[float, float]:
+    """The areas of a perfect ranking, used to scale Qini and AUUC."""
+    y, t = y.astype(np.float64), t.astype(np.float64)
+    control_buyers = np.sum((y == 1) & (t == 0))
+    treated_without = np.sum((y == 0) & (t == 1))
+    best = 2 * (y == t) + (y if control_buyers > treated_without else t)
+    return _gain(qini_curve(y, y * t - y * (1 - t), t)), _gain(uplift_curve(y, best, t))

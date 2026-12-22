@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -39,8 +41,9 @@ def load(
 ) -> Table:
     """Load one split, or a repeatable share of its customers.
 
-    A share is drawn by feature hash, so duplicates of a customer stay together. The files are
-    copied one by one into arrays of the final size, which halves the memory needed.
+    A share is drawn by feature hash, so duplicates of a customer stay together. The features
+    are written to one .npy file and mapped from disk, so Windows and Linux can drop them from
+    memory whenever another program needs the space.
     Opening the test split needs an entry in the opening log first.
     """
     if split == "test" and not test_set_is_open(config.name):
@@ -57,7 +60,16 @@ def load(
     sizes = [pl.scan_parquet(f).filter(keep).select(pl.len()).collect().item() for f in files]
     total = sum(sizes)
     labels = [*config.labels, *config.extra]
-    x = np.empty((total, len(config.features)), dtype=np.float32)
+    folder = root / f"{config.name}_arrays"
+    folder.mkdir(parents=True, exist_ok=True)
+    share = "" if fraction == 1 else f"_{fraction:.6f}_{seed}"
+    path = folder / f"{split}{share}_{_fingerprint(files)}.npy"
+    ready = path.exists()
+    pending = path.with_suffix(f".{os.getpid()}.tmp")
+    if not ready:
+        x = np.lib.format.open_memmap(
+            pending, mode="w+", dtype=np.float32, shape=(total, len(config.features))
+        )
     t = np.empty(total, dtype=np.int8)
     customer = np.empty(total, dtype=np.int64)
     y = {c: np.empty(total, dtype=np.float32 if c in config.extra else np.int8) for c in labels}
@@ -65,14 +77,24 @@ def load(
     for file, size in zip(files, sizes, strict=True):
         part = pl.scan_parquet(file).filter(keep).collect()
         end = start + size
-        for i, c in enumerate(config.features):
-            x[start:end, i] = part[c].to_numpy()
+        if not ready:
+            x[start:end] = part.select(config.features).cast(pl.Float32).to_numpy()
         t[start:end] = part[config.treatment].to_numpy()
         customer[start:end] = part["feature_hash"].to_numpy()
         for c in labels:
             y[c][start:end] = part[c].to_numpy()
         start = end
-    return Table(x, t, y, customer)
+    if not ready:
+        x.flush()
+        del x
+        os.replace(pending, path)
+    return Table(np.load(path, mmap_mode="r"), t, y, customer)
+
+
+def _fingerprint(files: list[Path]) -> str:
+    """Changes when the Spark job writes new files, so old arrays are never reused."""
+    names = "|".join(f"{f.name}{f.stat().st_size}" for f in files)
+    return hashlib.sha256(names.encode()).hexdigest()[:12]
 
 
 def opening_log() -> Path:

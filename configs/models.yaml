@@ -1,0 +1,32 @@
+# LightGBM settings for the effect models. Fixed before looking at validation results.
+seeds: [0, 1, 2, 3, 4]
+folds: 2                      # cross-fitting in the DR-learner
+threads: 8
+response:                     # purchase probability per group
+  objective: binary
+  learning_rate: 0.05
+  num_leaves: 31
+  min_data_in_leaf: 1000
+  lambda_l2: 5.0
+  feature_fraction: 0.8
+  bagging_fraction: 0.8
+  bagging_freq: 1
+  rounds: 150
+effect:                       # models that predict an effect directly
+  objective: regression
+  learning_rate: 0.05
+  num_leaves: 15
+  min_data_in_leaf: 5000
+  lambda_l2: 5.0
+  feature_fraction: 0.8
+  bagging_fraction: 0.8
+  bagging_freq: 1
+  rounds: 100
+propensity:
+  objective: binary
+  learning_rate: 0.05
+  num_leaves: 15
+  min_data_in_leaf: 5000
+  feature_fraction: 0.8
+  rounds: 60
+forest: { rows: 500000, trees: 500, min_samples_leaf: 500, max_depth: 8 }

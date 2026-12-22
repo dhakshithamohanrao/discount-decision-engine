@@ -6,7 +6,9 @@ from engine.evaluate.bootstrap import bootstrap_mean, event_weights, interval
 from engine.evaluate.calibration import effect_by_group, share_inside_interval
 from engine.evaluate.uplift import (
     Events,
+    RankedGroups,
     auuc_score,
+    best_gains,
     budget_curve,
     qini_score,
     rank_position,
@@ -78,3 +80,26 @@ def test_calibration_groups_accept_the_truth_and_reject_a_wrong_scale():
     _, t, y, effect = experiment(1_000_000)
     assert share_inside_interval(effect_by_group(effect, y, t)) >= 0.8
     assert share_inside_interval(effect_by_group(effect * 3, y, t)) <= 0.3
+
+
+def test_grouped_scores_match_the_exact_ones():
+    x, t, y, _ = experiment(300_000)
+    groups = RankedGroups.of(rank_position(x), y, t)
+    qini, auuc = (g / b for g, b in zip(groups.gains(), best_gains(y, t), strict=True))
+    assert qini == pytest.approx(qini_score(y, x, t), rel=0.01)
+    assert auuc == pytest.approx(auuc_score(y, x, t), rel=0.01)
+
+
+def test_propensity_weights_remove_a_known_imbalance():
+    """Treatment depends on x, and x also drives purchases. Only weighting finds the truth."""
+    rng = np.random.default_rng(3)
+    n = 1_000_000
+    x = rng.random(n)
+    e = 0.3 + 0.4 * x
+    t = (rng.random(n) < e).astype(np.int8)
+    y = (rng.random(n) < 0.05 + 0.1 * x + 0.02 * t).astype(np.int8)
+    place = rank_position(rng.random(n))
+    plain = budget_curve(place, Events.of(y, t)).extra[-1]
+    weighted = budget_curve(place, Events.of(y, t, e)).extra[-1]
+    assert plain > 0.03
+    assert weighted == pytest.approx(0.02, abs=0.002)
