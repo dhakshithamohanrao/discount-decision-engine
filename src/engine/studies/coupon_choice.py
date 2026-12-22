@@ -73,7 +73,7 @@ def study(name: str) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", default="hillstrom", choices=["hillstrom", "mtlift"])
+    parser.add_argument("--dataset", default="hillstrom", choices=["hillstrom"])
     name = parser.parse_args().dataset
     result = study(name)
     for scenario, r in result["scenarios"].items():

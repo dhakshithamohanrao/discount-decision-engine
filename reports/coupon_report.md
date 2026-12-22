@@ -18,4 +18,4 @@ Net extra visits per 1,000 customers, with 95% intervals:
 
 ## Why Hillstrom and not MT-LIFT
 
-The plan was to use MT-LIFT, 5.5 million rows of randomized food delivery coupons. Its [official download](https://github.com/MTDJDSP/MT-LIFT) asked for a Google sign-in in December 2026, so an automatic script cannot fetch it. Hillstrom is much smaller, so small gains from a personal choice could be missed.
+The plan was to use MT-LIFT, 5.5 million rows of randomized food delivery coupons. In December 2026 its [official download](https://github.com/MTDJDSP/MT-LIFT) was restricted: Google Drive asked for the owners' permission, also for a signed-in person. The plan named Hillstrom as the fallback. Hillstrom is much smaller, so small gains from a personal choice could be missed.

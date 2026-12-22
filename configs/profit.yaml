@@ -2,7 +2,7 @@
 # Both approaches get the same six tuning runs: three sizes, learned from visits or conversions.
 # The deciding number is fixed in advance: extra conversions kept at half of the voucher spend.
 seeds: [0, 1, 2, 3, 4]
-threads: 8
+threads: 4
 spends: [0.25, 0.5, 0.75]
 decide_at: 0.5
 labels: [visit, conversion]
