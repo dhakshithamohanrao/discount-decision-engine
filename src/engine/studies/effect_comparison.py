@@ -176,7 +176,7 @@ def main() -> None:
     result["calibration"] = calibration(config, "validation", seeds[0])
     RESULTS.mkdir(parents=True, exist_ok=True)
     path = RESULTS / "effect_models_validation.json"
-    path.write_text(json.dumps(result, indent=1), encoding="utf-8")
+    path.write_text(json.dumps(result, indent=1), encoding="utf-8", newline="\n")
     for r in result["rows"]:
         k = r["kept_at_50"]
         print(

@@ -140,8 +140,10 @@ class Planner:
         elif profit.low <= 0:
             plan.recommended = False
             plan.reason = (
-                "The test does not prove a profit: the 95% interval includes zero. "
-                "The recommendation is to send nothing."
+                "The test shows a loss for this plan. Send nothing."
+                if profit.high < 0
+                else "The test does not prove a profit, because the 95% interval includes zero. "
+                "Send nothing, or run a larger test."
             )
             plan.level = np.zeros_like(found.level)
             plan.cost = 0.0

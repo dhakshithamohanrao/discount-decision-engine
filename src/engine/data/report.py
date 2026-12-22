@@ -56,7 +56,7 @@ def build(config: DatasetConfig, *, fresh: bool = True) -> dict:
             saved.write_text(json.dumps(part(config)), encoding="utf-8")
         result |= json.loads(saved.read_text(encoding="utf-8"))
     RESULTS.mkdir(parents=True, exist_ok=True)
-    (RESULTS / f"data_{config.name}.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+    (RESULTS / f"data_{config.name}.json").write_text(json.dumps(result, indent=2), encoding="utf-8", newline="\n")
     write_markdown(result, REPORTS / f"data_report_{config.name}.md", config)
     failed = [c["check_name"] for c in result["checks"] if not c["passed"]]
     if failed:
