@@ -1,0 +1,2634 @@
+{
+ "layer": "Simulated customers. The true effects are known because we made them up.",
+ "budget_eur": 20000.0,
+ "runs": [
+  {
+   "world": "strong",
+   "seed": 0,
+   "best_possible": 26594.53346788477,
+   "engine": 18215.446715329104,
+   "engine_without_evidence_rule": 18215.446715329104,
+   "engine_promised": {
+    "value": 16560.33343071545,
+    "low": 11123.701010766797,
+    "high": 21996.965850664106
+   },
+   "engine_true_cost": 19642.25121892505,
+   "recommended": true,
+   "reason": "The test shows a profit for this plan.",
+   "solver_gap_pct": [
+    0.06669069524112281,
+    0.17685976384910207,
+    0.12687858840816357,
+    0.12054935946592682,
+    0.05622487360279482
+   ],
+   "baselines": {
+    "random": -475.95870656651914,
+    "likely buyers": -5387.437842308886,
+    "everyone": -1368.4721544341596,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 20097.818416493417,
+    "likely buyers": 21134.92899401689,
+    "everyone": 76426.10755557934,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0,
+   "curve": [
+    {
+     "budget": 0.0,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 2549.894839501319,
+     "spent": 2549.36251969859,
+     "contacts": 3207,
+     "profit": {
+      "value": 5761.047619070714,
+      "low": 2790.844368749985,
+      "high": 8731.250869391442
+     },
+     "true_profit": 4206.455328459711,
+     "best_profit": 6345.286016248377,
+     "recommended": true
+    },
+    {
+     "budget": 5099.789679002638,
+     "spent": 5099.332093963027,
+     "contacts": 6378,
+     "profit": {
+      "value": 8992.513173763005,
+      "low": 5338.604549637092,
+      "high": 12646.421797888921
+     },
+     "true_profit": 7418.447449095319,
+     "best_profit": 10838.988336148279,
+     "recommended": true
+    },
+    {
+     "budget": 7649.6845185039565,
+     "spent": 7649.271837343648,
+     "contacts": 9451,
+     "profit": {
+      "value": 10243.727208890537,
+      "low": 6098.291451853965,
+      "high": 14389.162965927111
+     },
+     "true_profit": 10033.712771077096,
+     "best_profit": 14538.944940930778,
+     "recommended": true
+    },
+    {
+     "budget": 10199.579358005276,
+     "spent": 10199.05556772221,
+     "contacts": 12332,
+     "profit": {
+      "value": 11342.009037429638,
+      "low": 6816.512880128592,
+      "high": 15867.505194730682
+     },
+     "true_profit": 12250.65496376303,
+     "best_profit": 17685.407876376863,
+     "recommended": true
+    },
+    {
+     "budget": 12749.474197506595,
+     "spent": 12747.983160481044,
+     "contacts": 15276,
+     "profit": {
+      "value": 12346.314966091872,
+      "low": 7520.373983106097,
+      "high": 17172.255949077648
+     },
+     "true_profit": 14165.78382982639,
+     "best_profit": 20432.50406572769,
+     "recommended": true
+    },
+    {
+     "budget": 15299.369037007913,
+     "spent": 15298.975011886097,
+     "contacts": 18040,
+     "profit": {
+      "value": 14165.046301439213,
+      "low": 9094.09056651433,
+      "high": 19236.002036364098
+     },
+     "true_profit": 15771.006066497706,
+     "best_profit": 22850.30562195511,
+     "recommended": true
+    },
+    {
+     "budget": 17849.263876509234,
+     "spent": 17849.20886594858,
+     "contacts": 20713,
+     "profit": {
+      "value": 16142.101488027658,
+      "low": 10857.222332532405,
+      "high": 21426.98064352291
+     },
+     "true_profit": 17194.26422876663,
+     "best_profit": 24986.92070477192,
+     "recommended": true
+    },
+    {
+     "budget": 20399.158716010552,
+     "spent": 20398.271446038598,
+     "contacts": 23318,
+     "profit": {
+      "value": 17444.56841771056,
+      "low": 11973.48654588009,
+      "high": 22915.650289541034
+     },
+     "true_profit": 18411.854684861995,
+     "best_profit": 26874.449966422424,
+     "recommended": true
+    },
+    {
+     "budget": 22949.05355551187,
+     "spent": 22948.645851270856,
+     "contacts": 25853,
+     "profit": {
+      "value": 17422.551754576543,
+      "low": 11801.732400656934,
+      "high": 23043.37110849615
+     },
+     "true_profit": 19429.585126697886,
+     "best_profit": 28533.89722454882,
+     "recommended": true
+    },
+    {
+     "budget": 25498.94839501319,
+     "spent": 25498.833576913552,
+     "contacts": 28323,
+     "profit": {
+      "value": 18349.413103015497,
+      "low": 12568.69971103234,
+      "high": 24130.126494998654
+     },
+     "true_profit": 20306.265000307278,
+     "best_profit": 29987.951622880435,
+     "recommended": true
+    },
+    {
+     "budget": 28048.84323451451,
+     "spent": 28047.948154896498,
+     "contacts": 30705,
+     "profit": {
+      "value": 19299.162493819844,
+      "low": 13393.975111723035,
+      "high": 25204.349875916654
+     },
+     "true_profit": 21007.49560084493,
+     "best_profit": 31253.66432235093,
+     "recommended": true
+    },
+    {
+     "budget": 30598.738074015826,
+     "spent": 30598.120601815917,
+     "contacts": 33059,
+     "profit": {
+      "value": 20013.970262648356,
+      "low": 13980.300927816803,
+      "high": 26047.63959747991
+     },
+     "true_profit": 21566.535504740055,
+     "best_profit": 32350.751768756843,
+     "recommended": true
+    },
+    {
+     "budget": 33148.63291351715,
+     "spent": 33148.32364491392,
+     "contacts": 35256,
+     "profit": {
+      "value": 21477.362019563443,
+      "low": 15342.265695668733,
+      "high": 27612.45834345815
+     },
+     "true_profit": 21967.15723113833,
+     "best_profit": 33290.45600761369,
+     "recommended": true
+    },
+    {
+     "budget": 35698.52775301847,
+     "spent": 35697.796949489224,
+     "contacts": 37326,
+     "profit": {
+      "value": 21805.844119222194,
+      "low": 15574.782861087522,
+      "high": 28036.90537735687
+     },
+     "true_profit": 22253.46558266675,
+     "best_profit": 34086.68491590879,
+     "recommended": true
+    },
+    {
+     "budget": 38248.42259251978,
+     "spent": 38247.291668875696,
+     "contacts": 39453,
+     "profit": {
+      "value": 22039.96815211121,
+      "low": 15695.385109165483,
+      "high": 28384.551195056938
+     },
+     "true_profit": 22472.508056574017,
+     "best_profit": 34748.81892211379,
+     "recommended": true
+    },
+    {
+     "budget": 40798.317432021104,
+     "spent": 40798.03902397268,
+     "contacts": 41303,
+     "profit": {
+      "value": 21905.407507694108,
+      "low": 15489.138084115739,
+      "high": 28321.676931272475
+     },
+     "true_profit": 22587.22038717789,
+     "best_profit": 35281.291448891396,
+     "recommended": true
+    },
+    {
+     "budget": 43348.212271522425,
+     "spent": 43346.88795232084,
+     "contacts": 43153,
+     "profit": {
+      "value": 21830.399463421378,
+      "low": 15300.31513856775,
+      "high": 28360.483788275003
+     },
+     "true_profit": 22621.84968864719,
+     "best_profit": 35700.58375445244,
+     "recommended": true
+    },
+    {
+     "budget": 45898.10711102374,
+     "spent": 45897.149628000334,
+     "contacts": 44950,
+     "profit": {
+      "value": 21702.028082373,
+      "low": 15091.439015676782,
+      "high": 28312.617149069214
+     },
+     "true_profit": 22565.52481450684,
+     "best_profit": 36012.22279409453,
+     "recommended": true
+    },
+    {
+     "budget": 48448.00195052506,
+     "spent": 48447.6967313474,
+     "contacts": 46659,
+     "profit": {
+      "value": 20688.52009978151,
+      "low": 14010.374088557992,
+      "high": 27366.666111005034
+     },
+     "true_profit": 22463.676442681826,
+     "best_profit": 36226.512467301705,
+     "recommended": true
+    },
+    {
+     "budget": 50997.89679002638,
+     "spent": 50997.542449080385,
+     "contacts": 48215,
+     "profit": {
+      "value": 20683.519305912137,
+      "low": 13956.756890032979,
+      "high": 27410.281721791296
+     },
+     "true_profit": 22286.859289564483,
+     "best_profit": 36346.2676874241,
+     "recommended": true
+    },
+    {
+     "budget": 53547.791629527695,
+     "spent": 52773.539867099185,
+     "contacts": 49309,
+     "profit": {
+      "value": 21071.546907352596,
+      "low": 14307.831430146134,
+      "high": 27835.262384559057
+     },
+     "true_profit": 22096.694999474785,
+     "best_profit": 36380.886742411225,
+     "recommended": true
+    },
+    {
+     "budget": 56097.68646902902,
+     "spent": 52773.539867099185,
+     "contacts": 49309,
+     "profit": {
+      "value": 21071.546907352596,
+      "low": 14307.831430146134,
+      "high": 27835.262384559057
+     },
+     "true_profit": 22096.694999474785,
+     "best_profit": 36380.886742411225,
+     "recommended": true
+    },
+    {
+     "budget": 58647.58130853034,
+     "spent": 52773.539867099185,
+     "contacts": 49309,
+     "profit": {
+      "value": 21071.546907352596,
+      "low": 14307.831430146134,
+      "high": 27835.262384559057
+     },
+     "true_profit": 22096.694999474785,
+     "best_profit": 36380.886742411225,
+     "recommended": true
+    },
+    {
+     "budget": 61197.47614803165,
+     "spent": 52773.539867099185,
+     "contacts": 49309,
+     "profit": {
+      "value": 21071.546907352596,
+      "low": 14307.831430146134,
+      "high": 27835.262384559057
+     },
+     "true_profit": 22096.694999474785,
+     "best_profit": 36380.886742411225,
+     "recommended": true
+    },
+    {
+     "budget": 63747.37098753297,
+     "spent": 52773.539867099185,
+     "contacts": 49309,
+     "profit": {
+      "value": 21071.546907352596,
+      "low": 14307.831430146134,
+      "high": 27835.262384559057
+     },
+     "true_profit": 22096.694999474785,
+     "best_profit": 36380.886742411225,
+     "recommended": true
+    },
+    {
+     "budget": 66297.2658270343,
+     "spent": 52773.539867099185,
+     "contacts": 49309,
+     "profit": {
+      "value": 21071.546907352596,
+      "low": 14307.831430146134,
+      "high": 27835.262384559057
+     },
+     "true_profit": 22096.694999474785,
+     "best_profit": 36380.886742411225,
+     "recommended": true
+    },
+    {
+     "budget": 68847.16066653561,
+     "spent": 52773.539867099185,
+     "contacts": 49309,
+     "profit": {
+      "value": 21071.546907352596,
+      "low": 14307.831430146134,
+      "high": 27835.262384559057
+     },
+     "true_profit": 22096.694999474785,
+     "best_profit": 36380.886742411225,
+     "recommended": true
+    },
+    {
+     "budget": 71397.05550603694,
+     "spent": 52773.539867099185,
+     "contacts": 49309,
+     "profit": {
+      "value": 21071.546907352596,
+      "low": 14307.831430146134,
+      "high": 27835.262384559057
+     },
+     "true_profit": 22096.694999474785,
+     "best_profit": 36380.886742411225,
+     "recommended": true
+    },
+    {
+     "budget": 73946.95034553825,
+     "spent": 52773.539867099185,
+     "contacts": 49309,
+     "profit": {
+      "value": 21071.546907352596,
+      "low": 14307.831430146134,
+      "high": 27835.262384559057
+     },
+     "true_profit": 22096.694999474785,
+     "best_profit": 36380.886742411225,
+     "recommended": true
+    },
+    {
+     "budget": 76496.84518503956,
+     "spent": 52773.539867099185,
+     "contacts": 49309,
+     "profit": {
+      "value": 21071.546907352596,
+      "low": 14307.831430146134,
+      "high": 27835.262384559057
+     },
+     "true_profit": 22096.694999474785,
+     "best_profit": 36380.886742411225,
+     "recommended": true
+    }
+   ],
+   "mix": {
+    "behaviour": {
+     "lost cause": [
+      0.8042263784308963,
+      0.182657274714598,
+      0.011797772302994553,
+      0.0013185745515111558
+     ],
+     "persuadable": [
+      0.7172470551926341,
+      0.2635666889563294,
+      0.016820122421686127,
+      0.002366133429350342
+     ],
+     "sleeping dog": [
+      0.9407,
+      0.057,
+      0.0016,
+      0.0007
+     ],
+     "sure thing": [
+      0.937368789363191,
+      0.05038488453463961,
+      0.010146955913226032,
+      0.002099370188943317
+     ]
+    },
+    "age": {
+     "18-29": [
+      0.7036772013516199,
+      0.2714370900417412,
+      0.02154641224408666,
+      0.0033392963625521765
+     ],
+     "30-44": [
+      0.7808755606131602,
+      0.20607135685119485,
+      0.011379610415690475,
+      0.0016734721199544815
+     ],
+     "45-59": [
+      0.7863010657193605,
+      0.1995263469508585,
+      0.012655417406749556,
+      0.0015171699230313795
+     ],
+     "60+": [
+      0.8256144457448588,
+      0.16569135596054171,
+      0.007913949729699605,
+      0.000780248564899961
+     ]
+    },
+    "region": {
+     "East": [
+      0.7741968023402431,
+      0.21117667826700964,
+      0.013365612548544913,
+      0.0012609068442023504
+     ],
+     "North": [
+      0.7661021999304762,
+      0.21661617917266723,
+      0.014947608879177633,
+      0.0023340120176788995
+     ],
+     "South": [
+      0.771072319201995,
+      0.21506234413965086,
+      0.012103075644222777,
+      0.0017622610141313382
+     ],
+     "West": [
+      0.7719368512399453,
+      0.2113747872233904,
+      0.014552251259971297,
+      0.0021361102766930345
+     ]
+    }
+   }
+  },
+  {
+   "world": "strong",
+   "seed": 1,
+   "best_possible": 26537.724373545137,
+   "engine": 17295.808079027578,
+   "engine_without_evidence_rule": 17295.808079027578,
+   "engine_promised": {
+    "value": 14197.873663791852,
+    "low": 8580.867942282486,
+    "high": 19814.879385301218
+   },
+   "engine_true_cost": 19190.76693762861,
+   "recommended": true,
+   "reason": "The test shows a profit for this plan.",
+   "solver_gap_pct": [
+    0.034231514419758025,
+    0.09287460487641397,
+    0.07151373459278743,
+    0.06408546179181851,
+    0.001926936127194523
+   ],
+   "baselines": {
+    "random": -469.2649642938568,
+    "likely buyers": -4979.6643220661645,
+    "everyone": -1585.6784062819495,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 19955.68890741786,
+    "likely buyers": 20695.652264709148,
+    "everyone": 76511.12132902213,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "strong",
+   "seed": 2,
+   "best_possible": 26660.526953786575,
+   "engine": 16834.186733112107,
+   "engine_without_evidence_rule": 16834.186733112107,
+   "engine_promised": {
+    "value": 11061.019095947286,
+    "low": 5615.17576359359,
+    "high": 16506.862428300985
+   },
+   "engine_true_cost": 19595.588896750076,
+   "recommended": true,
+   "reason": "The test shows a profit for this plan.",
+   "solver_gap_pct": [
+    0.03267327542029186,
+    0.06537268909497795,
+    0.03918487424077188,
+    0.09365354271149151,
+    0.04954405300738873
+   ],
+   "baselines": {
+    "random": -129.85698921303538,
+    "likely buyers": -3127.546889931546,
+    "everyone": -990.4214934685084,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 20476.600714832697,
+    "likely buyers": 21724.078966213132,
+    "everyone": 76357.85757768742,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "strong",
+   "seed": 3,
+   "best_possible": 26821.820663576436,
+   "engine": 16696.04918029657,
+   "engine_without_evidence_rule": 16696.04918029657,
+   "engine_promised": {
+    "value": 18345.442457591525,
+    "low": 12287.711477120081,
+    "high": 24403.17343806297
+   },
+   "engine_true_cost": 18984.46126368682,
+   "recommended": true,
+   "reason": "The test shows a profit for this plan.",
+   "solver_gap_pct": [
+    0.026249525081956104,
+    0.02350541079788604,
+    0.12465232985022778,
+    0.24373865417822715,
+    0.054715056620102676
+   ],
+   "baselines": {
+    "random": -551.965464772044,
+    "likely buyers": -3183.4323726555986,
+    "everyone": -1223.061032865603,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 19950.5831336665,
+    "likely buyers": 20826.150642188473,
+    "everyone": 76558.08640277806,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "strong",
+   "seed": 4,
+   "best_possible": 26635.0404774243,
+   "engine": 17693.72735592639,
+   "engine_without_evidence_rule": 17693.72735592639,
+   "engine_promised": {
+    "value": 13039.029324088431,
+    "low": 7485.706659606256,
+    "high": 18592.351988570605
+   },
+   "engine_true_cost": 19567.57742585468,
+   "recommended": true,
+   "reason": "The test shows a profit for this plan.",
+   "solver_gap_pct": [
+    0.02855903777879698,
+    0.02610828360715134,
+    0.014377046139923966,
+    0.08171695072018981,
+    0.0587026033059046
+   ],
+   "baselines": {
+    "random": 116.41692936686405,
+    "likely buyers": -5493.862213021277,
+    "everyone": -1381.2848396446418,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 19959.636097596016,
+    "likely buyers": 20404.229134660378,
+    "everyone": 76499.48617371431,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "weak",
+   "seed": 0,
+   "best_possible": 2599.1595632222447,
+   "engine": 0.0,
+   "engine_without_evidence_rule": -680.5175333199637,
+   "engine_promised": {
+    "value": -4200.867913605158,
+    "low": -8222.831816260503,
+    "high": -178.90401094981314
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    0.0,
+    0.0,
+    0.0,
+    2.220446049250313e-14,
+    0.0
+   ],
+   "baselines": {
+    "random": -12667.519550976087,
+    "likely buyers": -15251.432455885675,
+    "everyone": -39057.89948687302,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 19954.308413830768,
+    "likely buyers": 21030.422177450506,
+    "everyone": 61502.80452197533,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0,
+   "curve": [
+    {
+     "budget": 0.0,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 2064.485683457848,
+     "spent": 2064.2702212954873,
+     "contacts": 5471,
+     "profit": {
+      "value": 426.6612169069843,
+      "low": -2681.2718085590154,
+      "high": 3534.594242372984
+     },
+     "true_profit": -146.98053446883972,
+     "best_profit": 1478.1936590500134,
+     "recommended": false
+    },
+    {
+     "budget": 4128.971366915696,
+     "spent": 4128.743413395156,
+     "contacts": 9462,
+     "profit": {
+      "value": -3499.7307723049107,
+      "low": -7347.4535345573495,
+      "high": 347.9919899475291
+     },
+     "true_profit": -539.8629078927174,
+     "best_profit": 2143.716922518065,
+     "recommended": false
+    },
+    {
+     "budget": 6193.457050373545,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2485.236812049558,
+     "recommended": false
+    },
+    {
+     "budget": 8257.942733831393,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2597.974214600804,
+     "recommended": false
+    },
+    {
+     "budget": 10322.42841728924,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 12386.91410074709,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 14451.399784204938,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 16515.885467662785,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 18580.371151120635,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 20644.85683457848,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 22709.34251803633,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 24773.82820149418,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 26838.313884952026,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 28902.799568409875,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 30967.28525186772,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 33031.77093532557,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 35096.256618783416,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 37160.74230224127,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 39225.227985699115,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 41289.71366915696,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 43354.199352614814,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 45418.68503607266,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 47483.170719530506,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 49547.65640298836,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 51612.142086446205,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 53676.62776990405,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 55741.1134533619,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 57805.59913681975,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 59870.084820277596,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    },
+    {
+     "budget": 61934.57050373544,
+     "spent": 4854.0470951281495,
+     "contacts": 10704,
+     "profit": {
+      "value": -4200.867913605158,
+      "low": -8222.831816260503,
+      "high": -178.90401094981314
+     },
+     "true_profit": -680.5175333199637,
+     "best_profit": 2599.1595632222447,
+     "recommended": false
+    }
+   ],
+   "mix": {
+    "behaviour": {
+     "lost cause": [
+      0.8431768467104156,
+      0.13177033671733318,
+      0.018995269878662104,
+      0.006057546693589096
+     ],
+     "persuadable": [
+      0.9354353852834096,
+      0.061057483549884765,
+      0.0026052974381241857,
+      0.000901833728581449
+     ],
+     "sleeping dog": [
+      0.9719,
+      0.0267,
+      0.0007,
+      0.0007
+     ],
+     "sure thing": [
+      0.9844843322178278,
+      0.012625494371767569,
+      0.0027380590203833284,
+      0.000152114390021296
+     ]
+    },
+    "age": {
+     "18-29": [
+      0.865649645503067,
+      0.11766111686449454,
+      0.012626463793515494,
+      0.004062773838922966
+     ],
+     "30-44": [
+      0.8992382734197515,
+      0.086863557396766,
+      0.01042362688761192,
+      0.0034745422958706402
+     ],
+     "45-59": [
+      0.8966822533956802,
+      0.08828768648407927,
+      0.011356045424181697,
+      0.003674014696058784
+     ],
+     "60+": [
+      0.9150199822380106,
+      0.07176953818827708,
+      0.010213143872113677,
+      0.002997335701598579
+     ]
+    },
+    "region": {
+     "East": [
+      0.8914373849445246,
+      0.09318871585651027,
+      0.011542862828996468,
+      0.003831036369968655
+     ],
+     "North": [
+      0.893673818877808,
+      0.09197139115543468,
+      0.010778684396091467,
+      0.003576105570665861
+     ],
+     "South": [
+      0.8912992768836016,
+      0.09327201839448165,
+      0.011496551034689594,
+      0.003932153687227165
+     ],
+     "West": [
+      0.8951661229109794,
+      0.0908182968240229,
+      0.010919501964178707,
+      0.0030960783008189626
+     ]
+    }
+   }
+  },
+  {
+   "world": "weak",
+   "seed": 1,
+   "best_possible": 2559.3765136189454,
+   "engine": 0.0,
+   "engine_without_evidence_rule": -1678.769310129971,
+   "engine_promised": {
+    "value": -4736.076031575367,
+    "low": -9026.4649644651,
+    "high": -445.68709868563275
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    0.0,
+    0.0,
+    0.0,
+    -2.220446049250313e-14,
+    0.0
+   ],
+   "baselines": {
+    "random": -12837.84523408574,
+    "likely buyers": -15438.795040514487,
+    "everyone": -39169.56835798223,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 20314.65096881611,
+    "likely buyers": 21051.27428521048,
+    "everyone": 61633.71391000108,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "weak",
+   "seed": 2,
+   "best_possible": 2574.204936053571,
+   "engine": 0.0,
+   "engine_without_evidence_rule": -3728.499009012289,
+   "engine_promised": {
+    "value": -925.8346825940126,
+    "low": -6115.232914093789,
+    "high": 4263.563548905765
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    -2.220446049250313e-14,
+    0.0,
+    0.0,
+    0.0,
+    -2.220446049250313e-14
+   ],
+   "baselines": {
+    "random": -12569.45775151468,
+    "likely buyers": -14745.021170362332,
+    "everyone": -39340.94616262505,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 19647.543732771534,
+    "likely buyers": 21093.934609357664,
+    "everyone": 61617.023029560085,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "weak",
+   "seed": 3,
+   "best_possible": 2528.2197613277795,
+   "engine": 0.0,
+   "engine_without_evidence_rule": -1329.6820996517317,
+   "engine_promised": {
+    "value": -7184.56774427594,
+    "low": -11534.944764446891,
+    "high": -2834.190724104988
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    3.3306690738754696e-14,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "baselines": {
+    "random": -12987.516967892498,
+    "likely buyers": -14923.262636428703,
+    "everyone": -39334.653651756365,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 20357.260606506945,
+    "likely buyers": 20701.46967084574,
+    "everyone": 61518.733550623365,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "weak",
+   "seed": 4,
+   "best_possible": 2506.9712570940133,
+   "engine": 0.0,
+   "engine_without_evidence_rule": -2894.9398963976055,
+   "engine_promised": {
+    "value": 363.33041053287207,
+    "low": -4003.6462046466304,
+    "high": 4730.3070257123745
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    0.0,
+    1.1102230246251565e-14,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "baselines": {
+    "random": -13087.59080502003,
+    "likely buyers": -14146.029863919895,
+    "everyone": -39299.01170749725,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 20425.30178409865,
+    "likely buyers": 21482.263602883715,
+    "everyone": 61680.65749981537,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "no_effect",
+   "seed": 0,
+   "best_possible": 0.0,
+   "engine": 0.0,
+   "engine_without_evidence_rule": 0.0,
+   "engine_promised": {
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "No customer is worth a voucher under these rules.",
+   "solver_gap_pct": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "baselines": {
+    "random": -20230.535009507395,
+    "likely buyers": -20524.532311489886,
+    "everyone": -55234.75715739891,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 20230.535009507395,
+    "likely buyers": 20524.532311489886,
+    "everyone": 55234.75715739891,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0,
+   "curve": [
+    {
+     "budget": 0.0,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 1826.8356844543787,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 3653.6713689087574,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 5480.507053363136,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 7307.342737817515,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 9134.178422271892,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 10961.014106726272,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 12787.849791180652,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 14614.68547563503,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 16441.521160089407,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 18268.356844543785,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 20095.192528998166,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 21922.028213452544,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 23748.863897906922,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 25575.699582361303,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 27402.53526681568,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 29229.37095127006,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 31056.206635724437,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 32883.042320178814,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 34709.878004633196,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 36536.71368908757,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 38363.54937354195,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 40190.38505799633,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 42017.22074245071,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 43844.05642690509,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 45670.89211135947,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 47497.727795813844,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 49324.563480268225,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 51151.39916472261,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 52978.23484917698,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 54805.07053363136,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    }
+   ],
+   "mix": {
+    "behaviour": {
+     "lost cause": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "sure thing": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "age": {
+     "18-29": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "30-44": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "45-59": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "60+": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "region": {
+     "East": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "North": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "South": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "West": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "world": "no_effect",
+   "seed": 1,
+   "best_possible": 0.0,
+   "engine": 0.0,
+   "engine_without_evidence_rule": -1.855747843074921,
+   "engine_promised": {
+    "value": 98.32781513410627,
+    "low": -378.21016553002397,
+    "high": 574.8657957982365
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "baselines": {
+    "random": -20305.626749383388,
+    "likely buyers": -20660.32270986697,
+    "everyone": -55234.37559502795,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 20305.626749383388,
+    "likely buyers": 20660.32270986697,
+    "everyone": 55234.37559502795,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "no_effect",
+   "seed": 2,
+   "best_possible": 0.0,
+   "engine": 0.0,
+   "engine_without_evidence_rule": -6.1963664035719725,
+   "engine_promised": {
+    "value": -351.7385804320597,
+    "low": -860.5036566800652,
+    "high": 157.02649581594588
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "baselines": {
+    "random": -20023.07171541625,
+    "likely buyers": -20385.98128108326,
+    "everyone": -55300.60586768108,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 20023.07171541625,
+    "likely buyers": 20385.98128108326,
+    "everyone": 55300.60586768108,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "no_effect",
+   "seed": 3,
+   "best_possible": 0.0,
+   "engine": 0.0,
+   "engine_without_evidence_rule": -17.03140625088925,
+   "engine_promised": {
+    "value": -104.16828426836051,
+    "low": -483.5873568155123,
+    "high": 275.2507882787913
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "baselines": {
+    "random": -19982.04546747188,
+    "likely buyers": -19957.227944152197,
+    "everyone": -55125.11186258645,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 19982.04546747188,
+    "likely buyers": 19957.227944152197,
+    "everyone": 55125.11186258645,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "no_effect",
+   "seed": 4,
+   "best_possible": 0.0,
+   "engine": 0.0,
+   "engine_without_evidence_rule": -3.768897276491045,
+   "engine_promised": {
+    "value": -616.6778129548258,
+    "low": -1629.512097599291,
+    "high": 396.1564716896396
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "baselines": {
+    "random": -19880.003087837114,
+    "likely buyers": -19888.676356355667,
+    "everyone": -55184.81142348407,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 19880.003087837114,
+    "likely buyers": 19888.676356355667,
+    "everyone": 55184.81142348407,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "noisy",
+   "seed": 0,
+   "best_possible": 26534.84736454814,
+   "engine": 0.0,
+   "engine_without_evidence_rule": 2058.3662323317035,
+   "engine_promised": {
+    "value": 219.10997071510712,
+    "low": -12576.311976078943,
+    "high": 13014.531917509155
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    0.04807529041789271,
+    0.03656517959446104,
+    0.11875058964637697,
+    0.0061539236065999425,
+    0.03545253350211164
+   ],
+   "baselines": {
+    "random": -208.07882114737563,
+    "likely buyers": -2005.9840513406666,
+    "everyone": -1345.4393106888601,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 20081.87373747717,
+    "likely buyers": 21699.215727263174,
+    "everyone": 76687.24803085826,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0,
+   "curve": [
+    {
+     "budget": 0.0,
+     "spent": 0.0,
+     "contacts": 0,
+     "profit": {
+      "value": 0.0,
+      "low": 0.0,
+      "high": 0.0
+     },
+     "true_profit": 0.0,
+     "best_profit": 0.0,
+     "recommended": false
+    },
+    {
+     "budget": 2565.339387794336,
+     "spent": 2565.129921840131,
+     "contacts": 3928,
+     "profit": {
+      "value": 1105.2401211958172,
+      "low": -6027.785578553938,
+      "high": 8238.265820945573
+     },
+     "true_profit": -117.64305021118236,
+     "best_profit": 6467.652549198005,
+     "recommended": false
+    },
+    {
+     "budget": 5130.678775588672,
+     "spent": 5130.644264659286,
+     "contacts": 7542,
+     "profit": {
+      "value": -981.022839753457,
+      "low": -10058.758215653743,
+      "high": 8096.71253614683
+     },
+     "true_profit": -113.03202870592781,
+     "best_profit": 10912.449936043897,
+     "recommended": false
+    },
+    {
+     "budget": 7696.018163383007,
+     "spent": 7695.9245962902905,
+     "contacts": 10906,
+     "profit": {
+      "value": -462.8009389877107,
+      "low": -10511.59239119551,
+      "high": 9585.99051322009
+     },
+     "true_profit": 239.55382714434563,
+     "best_profit": 14579.871049628437,
+     "recommended": false
+    },
+    {
+     "budget": 10261.357551177343,
+     "spent": 10261.225948889554,
+     "contacts": 14114,
+     "profit": {
+      "value": 1603.7738588415878,
+      "low": -9192.93247877223,
+      "high": 12400.480196455408
+     },
+     "true_profit": 666.549373350832,
+     "best_profit": 17725.448500551876,
+     "recommended": false
+    },
+    {
+     "budget": 12826.69693897168,
+     "spent": 12826.256651499869,
+     "contacts": 17203,
+     "profit": {
+      "value": 1126.4945757003895,
+      "low": -10418.17640087412,
+      "high": 12671.165552274897
+     },
+     "true_profit": 1001.6636565339478,
+     "best_profit": 20471.98048362256,
+     "recommended": false
+    },
+    {
+     "budget": 15392.036326766014,
+     "spent": 15391.59090550542,
+     "contacts": 20216,
+     "profit": {
+      "value": -183.1099326846711,
+      "low": -12344.157652888704,
+      "high": 11977.937787519362
+     },
+     "true_profit": 1419.8021867900657,
+     "best_profit": 22891.647252263392,
+     "recommended": false
+    },
+    {
+     "budget": 17957.375714560352,
+     "spent": 17956.870353755352,
+     "contacts": 23069,
+     "profit": {
+      "value": 1182.5025622972723,
+      "low": -11369.135566431982,
+      "high": 13734.140691026525
+     },
+     "true_profit": 1777.1114010020804,
+     "best_profit": 25020.782237518142,
+     "recommended": false
+    },
+    {
+     "budget": 20522.715102354687,
+     "spent": 20522.03200313598,
+     "contacts": 25803,
+     "profit": {
+      "value": -381.75441248010907,
+      "low": -13214.367391662943,
+      "high": 12450.858566702724
+     },
+     "true_profit": 2061.8269546540378,
+     "best_profit": 26899.035299496554,
+     "recommended": false
+    },
+    {
+     "budget": 23088.05449014902,
+     "spent": 23086.840377478304,
+     "contacts": 28467,
+     "profit": {
+      "value": 2366.8776474241304,
+      "low": -10732.630531146133,
+      "high": 15466.385825994394
+     },
+     "true_profit": 2378.953282350861,
+     "best_profit": 28552.241329119104,
+     "recommended": false
+    },
+    {
+     "budget": 25653.39387794336,
+     "spent": 25653.05598126501,
+     "contacts": 31098,
+     "profit": {
+      "value": 6155.8199720688735,
+      "low": -7236.761688339677,
+      "high": 19548.401632477424
+     },
+     "true_profit": 2572.888667452041,
+     "best_profit": 30004.717761802433,
+     "recommended": false
+    },
+    {
+     "budget": 28218.733265737694,
+     "spent": 28217.941438776255,
+     "contacts": 33664,
+     "profit": {
+      "value": 6591.0405596881565,
+      "low": -7001.323770623917,
+      "high": 20183.404890000227
+     },
+     "true_profit": 2876.7193479821085,
+     "best_profit": 31267.58301414302,
+     "recommended": false
+    },
+    {
+     "budget": 30784.07265353203,
+     "spent": 30783.72954675853,
+     "contacts": 36066,
+     "profit": {
+      "value": 7725.888518937583,
+      "low": -6099.721314477181,
+      "high": 21551.498352352348
+     },
+     "true_profit": 2944.108876748837,
+     "best_profit": 32360.58957184265,
+     "recommended": false
+    },
+    {
+     "budget": 33349.412041326366,
+     "spent": 33349.3017640233,
+     "contacts": 38399,
+     "profit": {
+      "value": 8439.10054185304,
+      "low": -5570.22192340456,
+      "high": 22448.42300711064
+     },
+     "true_profit": 3080.926205698294,
+     "best_profit": 33295.14903066777,
+     "recommended": false
+    },
+    {
+     "budget": 35914.751429120704,
+     "spent": 35914.19159920812,
+     "contacts": 40691,
+     "profit": {
+      "value": 8073.2980540884,
+      "low": -6161.196913082185,
+      "high": 22307.793021258985
+     },
+     "true_profit": 3243.7486272957667,
+     "best_profit": 34084.20396609358,
+     "recommended": false
+    },
+    {
+     "budget": 38480.090816915035,
+     "spent": 38480.0447728157,
+     "contacts": 42904,
+     "profit": {
+      "value": 6623.850961527768,
+      "low": -7807.041923686707,
+      "high": 21054.74384674224
+     },
+     "true_profit": 3316.092054124533,
+     "best_profit": 34735.85470333125,
+     "recommended": false
+    },
+    {
+     "budget": 41045.43020470937,
+     "spent": 41045.22439470589,
+     "contacts": 45059,
+     "profit": {
+      "value": 1771.9706988582404,
+      "low": -12919.98080537843,
+      "high": 16463.922203094913
+     },
+     "true_profit": 3342.108962029244,
+     "best_profit": 35259.193549695614,
+     "recommended": false
+    },
+    {
+     "budget": 43610.76959250371,
+     "spent": 43610.72256954461,
+     "contacts": 47159,
+     "profit": {
+      "value": 2181.0130270741197,
+      "low": -12604.986097134682,
+      "high": 16967.01215128292
+     },
+     "true_profit": 3277.205513387867,
+     "best_profit": 35665.04339193331,
+     "recommended": false
+    },
+    {
+     "budget": 46176.10898029804,
+     "spent": 46176.03504607975,
+     "contacts": 49188,
+     "profit": {
+      "value": 2462.4811690895003,
+      "low": -12428.54768775136,
+      "high": 17353.51002593036
+     },
+     "true_profit": 3231.6741994012777,
+     "best_profit": 35960.75422406096,
+     "recommended": false
+    },
+    {
+     "budget": 48741.44836809238,
+     "spent": 48740.943247069416,
+     "contacts": 51224,
+     "profit": {
+      "value": 2914.8771528097363,
+      "low": -12088.916438995653,
+      "high": 17918.670744615127
+     },
+     "true_profit": 3104.903789210814,
+     "best_profit": 36151.115392994805,
+     "recommended": false
+    },
+    {
+     "budget": 51306.78775588672,
+     "spent": 51306.263406974074,
+     "contacts": 53049,
+     "profit": {
+      "value": 3239.6211806952174,
+      "low": -11817.508639885873,
+      "high": 18296.75100127631
+     },
+     "true_profit": 2834.764745957498,
+     "best_profit": 36249.674376797586,
+     "recommended": false
+    },
+    {
+     "budget": 53872.12714368105,
+     "spent": 53871.49021342247,
+     "contacts": 54857,
+     "profit": {
+      "value": 4297.227139476435,
+      "low": -10853.397079850904,
+      "high": 19447.85135880377
+     },
+     "true_profit": 2641.2257724652236,
+     "best_profit": 36266.014212721406,
+     "recommended": false
+    },
+    {
+     "budget": 56437.46653147539,
+     "spent": 56437.130580651756,
+     "contacts": 56646,
+     "profit": {
+      "value": 4430.349712436364,
+      "low": -10795.035524084653,
+      "high": 19655.734948957383
+     },
+     "true_profit": 2358.315716587521,
+     "best_profit": 36266.014212721406,
+     "recommended": false
+    },
+    {
+     "budget": 59002.805919269726,
+     "spent": 59002.54792403728,
+     "contacts": 58311,
+     "profit": {
+      "value": 3050.3060644679827,
+      "low": -12265.18600013348,
+      "high": 18365.798129069448
+     },
+     "true_profit": 2033.580917047742,
+     "best_profit": 36266.014212721406,
+     "recommended": false
+    },
+    {
+     "budget": 61568.14530706406,
+     "spent": 61567.3072819233,
+     "contacts": 59984,
+     "profit": {
+      "value": 3697.250731096754,
+      "low": -11713.027641151008,
+      "high": 19107.529103344517
+     },
+     "true_profit": 1723.9624820652425,
+     "best_profit": 36266.014212721406,
+     "recommended": false
+    },
+    {
+     "budget": 64133.484694858395,
+     "spent": 63819.13497990519,
+     "contacts": 61363,
+     "profit": {
+      "value": 3655.943920786915,
+      "low": -11831.791294508932,
+      "high": 19143.679136082763
+     },
+     "true_profit": 1357.971661890896,
+     "best_profit": 36266.014212721406,
+     "recommended": false
+    },
+    {
+     "budget": 66698.82408265273,
+     "spent": 63819.13497990519,
+     "contacts": 61363,
+     "profit": {
+      "value": 3655.943920786915,
+      "low": -11831.791294508932,
+      "high": 19143.679136082763
+     },
+     "true_profit": 1357.971661890896,
+     "best_profit": 36266.014212721406,
+     "recommended": false
+    },
+    {
+     "budget": 69264.16347044706,
+     "spent": 63819.13497990519,
+     "contacts": 61363,
+     "profit": {
+      "value": 3655.943920786915,
+      "low": -11831.791294508932,
+      "high": 19143.679136082763
+     },
+     "true_profit": 1357.971661890896,
+     "best_profit": 36266.014212721406,
+     "recommended": false
+    },
+    {
+     "budget": 71829.50285824141,
+     "spent": 63819.13497990519,
+     "contacts": 61363,
+     "profit": {
+      "value": 3655.943920786915,
+      "low": -11831.791294508932,
+      "high": 19143.679136082763
+     },
+     "true_profit": 1357.971661890896,
+     "best_profit": 36266.014212721406,
+     "recommended": false
+    },
+    {
+     "budget": 74394.84224603574,
+     "spent": 63819.13497990519,
+     "contacts": 61363,
+     "profit": {
+      "value": 3655.943920786915,
+      "low": -11831.791294508932,
+      "high": 19143.679136082763
+     },
+     "true_profit": 1357.971661890896,
+     "best_profit": 36266.014212721406,
+     "recommended": false
+    },
+    {
+     "budget": 76960.18163383007,
+     "spent": 63819.13497990519,
+     "contacts": 61363,
+     "profit": {
+      "value": 3655.943920786915,
+      "low": -11831.791294508932,
+      "high": 19143.679136082763
+     },
+     "true_profit": 1357.971661890896,
+     "best_profit": 36266.014212721406,
+     "recommended": false
+    }
+   ],
+   "mix": {
+    "behaviour": {
+     "lost cause": [
+      0.6318849662279785,
+      0.3489659494464174,
+      0.009121927442378665,
+      0.010027156883225401
+     ],
+     "persuadable": [
+      0.8055997672468381,
+      0.17779945576834214,
+      0.014221902757098115,
+      0.002378874227721586
+     ],
+     "sleeping dog": [
+      0.7743,
+      0.2124,
+      0.011,
+      0.0023
+     ],
+     "sure thing": [
+      0.629434492448191,
+      0.3336845802599227,
+      0.024587284861257466,
+      0.012293642430628733
+     ]
+    },
+    "age": {
+     "18-29": [
+      0.7458950093019494,
+      0.231335436382755,
+      0.017107498180053384,
+      0.005662056135242255
+     ],
+     "30-44": [
+      0.747840298855942,
+      0.23661652379840567,
+      0.01130716120209466,
+      0.004236016143557586
+     ],
+     "45-59": [
+      0.747808224203074,
+      0.23553794798429992,
+      0.012178570118484281,
+      0.004475257694141814
+     ],
+     "60+": [
+      0.7490017746228926,
+      0.23574755989352264,
+      0.009926796805678793,
+      0.005323868677905945
+     ]
+    },
+    "region": {
+     "East": [
+      0.7475146125793076,
+      0.23485037717939752,
+      0.012739171704051555,
+      0.004895838537243343
+     ],
+     "North": [
+      0.7461526893578625,
+      0.23555065416812873,
+      0.013584640834127025,
+      0.004712015639881698
+     ],
+     "South": [
+      0.7467241609840888,
+      0.2355929937157374,
+      0.01280251370504078,
+      0.004880331595133039
+     ],
+     "West": [
+      0.749352546649844,
+      0.23368085530247693,
+      0.012085795869579653,
+      0.004880802178099475
+     ]
+    }
+   }
+  },
+  {
+   "world": "noisy",
+   "seed": 1,
+   "best_possible": 26785.31472235461,
+   "engine": 0.0,
+   "engine_without_evidence_rule": 6369.908180561528,
+   "engine_promised": {
+    "value": 6606.64863566748,
+    "low": -7489.51000236118,
+    "high": 20702.80727369614
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    0.24444433990887804,
+    0.023479923359703836,
+    0.008833961581167227,
+    0.07349381510951547,
+    0.06913482457370224
+   ],
+   "baselines": {
+    "random": -159.6632697047658,
+    "likely buyers": -3451.1027395273586,
+    "everyone": -1103.673692973367,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 19339.7201118489,
+    "likely buyers": 21517.498380130397,
+    "everyone": 76749.83552592923,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "noisy",
+   "seed": 2,
+   "best_possible": 26417.007419812882,
+   "engine": 0.0,
+   "engine_without_evidence_rule": 2032.3352160379861,
+   "engine_promised": {
+    "value": 5364.447021717022,
+    "low": -8283.94479403117,
+    "high": 19012.838837465217
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    0.01890937259239056,
+    0.04953134355702993,
+    0.03511948553924782,
+    0.05270367539920162,
+    0.03942478197298538
+   ],
+   "baselines": {
+    "random": -442.110619633228,
+    "likely buyers": -1717.952588710775,
+    "everyone": -1453.986745498648,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 19610.44025007193,
+    "likely buyers": 21721.360480436197,
+    "everyone": 76687.36767561923,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "noisy",
+   "seed": 3,
+   "best_possible": 26712.04974298949,
+   "engine": 0.0,
+   "engine_without_evidence_rule": 6970.8473238064325,
+   "engine_promised": {
+    "value": 2730.695462265696,
+    "low": -10218.606598937797,
+    "high": 15679.997523469188
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    0.31337791436324425,
+    0.059804922268935634,
+    0.033560583414626866,
+    0.08827458129574417,
+    0.17501772938384175
+   ],
+   "baselines": {
+    "random": -287.9515408735334,
+    "likely buyers": -5825.608526972324,
+    "everyone": -1238.3009548499897,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 19973.28350660201,
+    "likely buyers": 23169.839927533627,
+    "everyone": 76451.10212438434,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  },
+  {
+   "world": "noisy",
+   "seed": 4,
+   "best_possible": 26719.024389237922,
+   "engine": 0.0,
+   "engine_without_evidence_rule": 3636.377665963541,
+   "engine_promised": {
+    "value": 6404.373335874633,
+    "low": -6759.20060593565,
+    "high": 19567.947277684918
+   },
+   "engine_true_cost": 0.0,
+   "recommended": false,
+   "reason": "The test does not prove a profit: the 95% interval includes zero. The recommendation is to send nothing.",
+   "solver_gap_pct": [
+    0.061148408527245124,
+    0.18768516863189033,
+    0.028396590961243806,
+    0.08086653608954109,
+    0.012115666714263007
+   ],
+   "baselines": {
+    "random": -363.6281049487358,
+    "likely buyers": -2775.205386380915,
+    "everyone": -1210.9442329355634,
+    "no voucher": 0.0
+   },
+   "baseline_costs": {
+    "random": 20283.440630528574,
+    "likely buyers": 22434.114181396726,
+    "everyone": 76462.87996392594,
+    "no voucher": 0.0
+   },
+   "best_single_level_eur": 5.0
+  }
+ ]
+}

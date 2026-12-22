@@ -1,0 +1,231 @@
+"""The demo shop behind the API and the dashboard, and the store that remembers every plan.
+
+The shop is simulated. Its models are trained at start-up in a few seconds, always with the same
+seed, so no model file has to be shipped and the same input always gives the same plan.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import sqlite3
+import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from engine import __version__
+from engine.config import load_yaml
+from engine.models.voucher import VoucherModel
+from engine.optimize.planner import Evidence, Plan, Planner
+from engine.optimize.rules import Rules
+from engine.simulate.customers import FEATURES
+from engine.simulate.response import make_world
+
+
+@dataclass(frozen=True)
+class PlanRequest:
+    budget_eur: float
+    margin_factor: float = 1.0  # 1.1 means every order earns 10% more
+    vouchers_eur: tuple[float, ...] = (5.0, 10.0, 15.0)
+    max_contacts: int | None = None
+    min_margin_after_voucher_eur: float = 0.0
+    excluded_customers: tuple[int, ...] = ()
+    control_share: float = 0.1
+
+
+class Shop:
+    """Simulated customers, a randomized test, and the models trained on that test."""
+
+    def __init__(self, world: str = "strong", seed: int = 0, **changes: Any) -> None:
+        self.config = load_yaml("simulator") | changes
+        self.layer = self.config["layer"]
+        self.levels_eur = [float(v) for v in self.config["levels_eur"]]
+        self.world = make_world(world, self.config, seed)
+        test = self.world.experiment
+        model = VoucherModel(
+            self.config["models"], len(self.levels_eur) + 1, self.config["folds"], seed
+        ).fit(test.x, test.t, test.y, FEATURES)
+        assert model.out_of_fold is not None
+        self.evidence = Evidence(model.out_of_fold, test.t, test.y, test.margin_eur)
+        self.probabilities = model.predict(self.world.customers.x)
+        self.margin_eur = self.world.customers.margin_eur
+        recipe = json.dumps([self.config, world, seed, __version__], sort_keys=True)
+        self.model_version = f"{__version__}-{hashlib.sha256(recipe.encode()).hexdigest()[:8]}"
+
+    @property
+    def customers(self) -> int:
+        return len(self.margin_eur)
+
+    def full_budget(self) -> float:
+        """Cost of giving everyone the smallest voucher: a natural upper end for the budget."""
+        e = Planner(self.evidence, self.levels_eur, self.config["message_cost_eur"]).economics(
+            self.probabilities, self.margin_eur
+        )
+        return float(e.cost[:, 0].sum())
+
+    def planner(self, margin_factor: float = 1.0) -> Planner:
+        test = self.evidence
+        scaled = Evidence(test.probabilities, test.t, test.y, test.margin_eur * margin_factor)
+        return Planner(scaled, self.levels_eur, self.config["message_cost_eur"])
+
+    def plan(self, request: PlanRequest, *, compare: bool = True) -> Plan:
+        excluded = np.zeros(self.customers, dtype=bool)
+        ids = np.asarray(request.excluded_customers, dtype=np.int64)
+        if len(ids) and (ids.min() < 0 or ids.max() >= self.customers):
+            raise ValueError(f"customer ids run from 0 to {self.customers - 1}")
+        excluded[ids] = True
+        rules = Rules(
+            request.budget_eur,
+            request.max_contacts,
+            request.min_margin_after_voucher_eur,
+            tuple(float(v) for v in request.vouchers_eur),
+            excluded,
+        )
+        return self.planner(request.margin_factor).plan(
+            self.probabilities,
+            self.margin_eur * request.margin_factor,
+            rules,
+            control_share=request.control_share,
+            compare=compare,
+        )
+
+
+class NotApprovedError(PermissionError):
+    """Somebody tried to export a plan that no person has approved."""
+
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS plans (
+    id TEXT PRIMARY KEY,
+    created_at TEXT NOT NULL,
+    model_version TEXT NOT NULL,
+    data_layer TEXT NOT NULL,
+    request TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    levels BLOB NOT NULL,
+    held_back BLOB NOT NULL,
+    approved_by TEXT,
+    approved_at TEXT
+)
+"""
+
+
+class PlanStore:
+    """SQLite: one row per plan with its model version, rules and approver."""
+
+    def __init__(self, path: Path | str) -> None:
+        self.path = str(path)
+        with self._open() as db:
+            db.execute(SCHEMA)
+
+    @contextmanager
+    def _open(self) -> Iterator[sqlite3.Connection]:
+        db = sqlite3.connect(self.path, timeout=10)
+        db.row_factory = sqlite3.Row
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
+
+    def save(self, shop: Shop, request: PlanRequest, plan: Plan) -> str:
+        plan_id = uuid.uuid4().hex[:12]
+        with self._open() as db:
+            db.execute(
+                "INSERT INTO plans VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL)",
+                (
+                    plan_id,
+                    _now(),
+                    shop.model_version,
+                    shop.layer,
+                    json.dumps(asdict(request)),
+                    json.dumps(summarize_plan(shop, plan)),
+                    plan.level.astype(np.uint8).tobytes(),
+                    np.packbits(plan.held_back).tobytes(),
+                ),
+            )
+        return plan_id
+
+    def get(self, plan_id: str) -> dict[str, Any]:
+        row = self._row(plan_id)
+        return {
+            "id": row["id"],
+            "created_at": row["created_at"],
+            "model_version": row["model_version"],
+            "data_layer": row["data_layer"],
+            "rules": json.loads(row["request"]),
+            **json.loads(row["summary"]),
+            "status": "approved" if row["approved_by"] else "waiting for approval",
+            "approved_by": row["approved_by"],
+            "approved_at": row["approved_at"],
+        }
+
+    def approve(self, plan_id: str, approver: str) -> dict[str, Any]:
+        """Record who approved. The first approval stands and cannot be overwritten."""
+        name = approver.strip()
+        if not name:
+            raise ValueError("an approval needs a name")
+        self._row(plan_id)
+        with self._open() as db:
+            db.execute(
+                "UPDATE plans SET approved_by = ?, approved_at = ?"
+                " WHERE id = ? AND approved_by IS NULL",
+                (name, _now(), plan_id),
+            )
+        return self.get(plan_id)
+
+    def export(self, plan_id: str, levels_eur: list[float]) -> str:
+        """CSV with every customer who gets a voucher and everyone in the control group."""
+        row = self._row(plan_id)
+        if not row["approved_by"]:
+            raise NotApprovedError("a person has to approve this plan before it can be exported")
+        level = np.frombuffer(row["levels"], dtype=np.uint8)
+        held_back = np.unpackbits(np.frombuffer(row["held_back"], np.uint8), count=len(level))
+        lines = ["customer_id,group,voucher_eur"]
+        for i in np.flatnonzero((level > 0) | (held_back == 1)):
+            if held_back[i]:
+                lines.append(f"{i},control,0")
+            else:
+                lines.append(f"{i},voucher,{levels_eur[level[i] - 1]:g}")
+        return "\n".join(lines) + "\n"
+
+    def _row(self, plan_id: str) -> sqlite3.Row:
+        with self._open() as db:
+            row = db.execute("SELECT * FROM plans WHERE id = ?", (plan_id,)).fetchone()
+        if row is None:
+            raise KeyError(plan_id)
+        return row
+
+
+def _now() -> str:
+    return datetime.now(UTC).isoformat(timespec="seconds")
+
+
+def summarize_plan(shop: Shop, plan: Plan) -> dict[str, Any]:
+    counts = np.bincount(plan.level, minlength=len(shop.levels_eur) + 1)
+    return {
+        "recommended": plan.recommended,
+        "reason": plan.reason,
+        "expected_cost_eur": round(plan.cost, 2),
+        "expected_profit_eur": {k: round(v, 2) for k, v in vars(plan.profit).items()},
+        "budget_price": round(plan.budget_price, 4),
+        "contacts": int((plan.level > 0).sum()),
+        "vouchers": {f"{v:g}": int(n) for v, n in zip(shop.levels_eur, counts[1:], strict=True)},
+        "control_group": int(plan.held_back.sum()),
+        "alternatives": [
+            {
+                "name": a.name,
+                "contacts": a.contacts,
+                "expected_cost_eur": round(a.cost, 2),
+                "expected_profit_eur": {k: round(v, 2) for k, v in vars(a.profit).items()},
+                "within_budget": a.within_budget,
+            }
+            for a in plan.alternatives
+        ],
+    }
