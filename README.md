@@ -4,9 +4,19 @@
 
 Decides who should get a voucher, how big it should be, and who should get nothing, so that a fixed budget creates the most extra profit.
 
-**At half of the voucher spend, targeting likely buyers keeps 42% of the extra sales. This engine's best model keeps 69%.** Measured on 2.8 million validation customers of a randomized ad experiment. The final test set is still closed. [All models and intervals](reports/effect_models_report.md).
+**At half of the voucher spend, targeting likely buyers keeps 43% of the extra sales. This engine keeps 67%, and 71% when it is trained for profit directly.** Measured once, on 2.8 million customers of a randomized ad experiment that no choice had touched.
 
-![Extra conversions for every budget](docs/images/model_budget_curves.png)
+![Extra sales kept for every budget](docs/images/final_test.png)
+
+<!-- table:final_test -->
+| Voucher spend | Profit-trained | Two-step | Likely buyers | Likely buyers, from conversions | Random | Profit-trained minus two-step |
+|---|---|---|---|---|---|---|
+| 25% | 44.0 (39.0 to 50.3) | 40.4 (35.7 to 46.2) | 16.9 (11.2 to 22.1) | 13.0 (6.9 to 18.4) | 25.1 (18.2 to 30.9) | +3.6 (−0.4 to +7.8) |
+| 50% | 70.6 (64.4 to 78.2) | 67.3 (61.1 to 74.4) | 43.0 (37.1 to 48.7) | 42.2 (35.8 to 48.4) | 50.4 (43.5 to 57.6) | +3.4 (−2.3 to +9.0) |
+| 75% | 83.0 (78.1 to 88.9) | 85.2 (79.9 to 91.4) | 72.0 (66.5 to 76.8) | 73.8 (69.3 to 78.3) | 75.3 (69.9 to 82.0) | −2.2 (−7.3 to +3.0) |
+<!-- /table -->
+
+Share of all extra sales kept, in %, with 95% intervals. The difference between the engine's two versions is **not** clear: +3.4 points at half the spend, with an interval from −2.3 to +9.0. That is why the two-step version stays the default. The rule for this verdict was [published before the test](docs/decisions/004-final-choices.md). [Full report](reports/profit_training_report.md).
 
 ## Why it matters
 
@@ -39,12 +49,12 @@ True profit with a €20,000 budget, mean of five shops. The engine sends nothin
 
 - **Personal choice between two e-mails.** One e-mail for everybody did as well: [report](reports/coupon_report.md).
 - **Usual ranking scores.** Qini and AUUC prefer likely buyers, the worst choice once vouchers cost money: [decision 003](docs/decisions/003-which-effect-model.md).
-- **Training for profit when vouchers have no effect.** It earns more in two simulated worlds and does worse in this one: [report](reports/simulator_report.md).
+- **Training for profit as a sure win.** It leads on average in the final test, but not clearly. In the simulator it earns more in two worlds and does worse when vouchers have no effect: [report](reports/simulator_report.md).
 - **A small, noisy test.** The engine then sends nothing and misses a real profit.
 
 ## Read more
 
-[Data report](reports/data_report_criteo.md) · [Simulator](reports/simulator_report.md) · [Model card](reports/model_card.md) · [Live test design](reports/test_design.md) · [Running it on Azure](infra/README.md)
+[Decision memo](reports/decision_memo_en.md) · [Deutsch](README.de.md) · [Model comparison](reports/effect_models_report.md) · [Data report](reports/data_report_criteo.md) · [Simulator](reports/simulator_report.md) · [Model card](reports/model_card.md) · [Live test design](reports/test_design.md) · [Running it on Azure](infra/README.md)
 
 ## Quick start
 

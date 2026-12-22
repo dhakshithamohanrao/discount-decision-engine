@@ -261,7 +261,43 @@ def coupon_choice() -> None:
     save(fig, "coupon_choice")
 
 
+def final_curves() -> None:
+    """The final test: every budget on the left, the difference of both approaches on the right."""
+    data = load("criteo_profit_test")
+    percent = FuncFormatter(lambda v, _: f"{v:.0f}%")
+    x = np.linspace(0, 100, 101)
+    fig, (ax, right) = plt.subplots(1, 2, figsize=(10, 4.6), width_ratios=[1.7, 1])
+    for name, color, label in (
+        ("profit", AQUA, "Profit-trained model"),
+        ("two_step", BLUE, "Two-step engine"),
+        ("likely_buyers", ORANGE, "Likely buyers first"),
+        ("random", MUTED, "Random order"),
+    ):
+        ax.plot(x, 100 * np.array(data["curves"][name]), color=color, label=label)
+    ax.axvline(50, color=MUTED, linewidth=1.2, linestyle=(0, (6, 4)))
+    ax.xaxis.set_major_formatter(percent)
+    ax.yaxis.set_major_formatter(percent)
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Share of the full voucher spend")
+    ax.grid(axis="x", visible=False)
+    titled(ax, "Extra sales kept for every budget", f"Final test, {data['customers']:,} customers")
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, -0.13), ncols=2, fontsize=9)
+    for y, row in enumerate(data["table"]):
+        d = row["profit_minus_two_step"]
+        right.plot([100 * d["low"], 100 * d["high"]], [y, y], color=MUTED, alpha=0.4, linewidth=3)
+        right.plot(100 * d["value"], y, "o", color=MUTED, markersize=8)
+    right.axvline(0, color=MUTED, linewidth=1.5, linestyle=(0, (6, 4)))
+    right.set_yticks(range(3), [f"{r['spend']:.0%} spend" for r in data["table"]], color=INK)
+    right.set_ylim(2.6, -0.6)
+    right.grid(axis="y", visible=False)
+    right.set_xlabel("Percentage points")
+    titled(right, "No clear winner", "Profit-trained minus two-step, 95% interval")
+    fig.tight_layout()
+    save(fig, "final_test")
+
+
 FIGURES = {
+    "criteo_profit_test": [final_curves],
     "coupon_choice_hillstrom": [coupon_choice],
     "simulator_gaps": [simulator_budget, voucher_mix],
     "effect_models_validation": [model_ranking, model_budget_curves, calibration],
