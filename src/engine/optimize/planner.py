@@ -12,7 +12,7 @@ from dataclasses import dataclass, field, replace
 import numpy as np
 
 from engine.experiment.holdout import hold_back
-from engine.optimize.economics import Economics, economics, realized_profit
+from engine.optimize.economics import Economics, economics, from_ratios, realized_profit
 from engine.optimize.lagrangian import Solution, choose, pick, solve
 from engine.optimize.rules import Rules
 
@@ -41,6 +41,7 @@ class Evidence:
     t: np.ndarray
     y: np.ndarray
     margin_eur: np.ndarray
+    euro_ratio: np.ndarray | None = None  # set when a profit-trained model makes the choice
 
     def gain_scores(self, level: np.ndarray, levels_eur: list[float], message: float) -> np.ndarray:
         """Profit of a policy minus profit of sending nothing, per tester (doubly robust).
@@ -102,9 +103,19 @@ class Planner:
         self._tests = economics(
             evidence.probabilities, evidence.margin_eur, self.levels_eur, self.message_cost
         )
+        if evidence.euro_ratio is not None:
+            self._tests = from_ratios(self._tests, evidence.euro_ratio)
 
-    def economics(self, probabilities: np.ndarray, margin_eur: np.ndarray) -> Economics:
-        return economics(probabilities, margin_eur, self.levels_eur, self.message_cost)
+    def economics(
+        self,
+        probabilities: np.ndarray,
+        margin_eur: np.ndarray,
+        euro_ratio: np.ndarray | None = None,
+    ) -> Economics:
+        if (euro_ratio is None) != (self.evidence.euro_ratio is None):
+            raise ValueError("customers and testers need predictions from the same kind of model")
+        e = economics(probabilities, margin_eur, self.levels_eur, self.message_cost)
+        return e if euro_ratio is None else from_ratios(e, euro_ratio)
 
     def plan(
         self,
@@ -112,6 +123,7 @@ class Planner:
         margin_eur: np.ndarray,
         rules: Rules,
         *,
+        euro_ratio: np.ndarray | None = None,
         control_share: float = 0.1,
         seed: int = 0,
         compare: bool = True,
@@ -119,7 +131,7 @@ class Planner:
         n = len(margin_eur)
         held_back = hold_back(n, control_share, seed)
         allowed = rules.allowed(margin_eur, self.levels_eur) & ~held_back[:, None]
-        e = self.economics(probabilities, margin_eur)
+        e = self.economics(probabilities, margin_eur, euro_ratio)
         found = solve(e, rules.budget_eur, allowed=allowed, max_contacts=rules.max_contacts)
         reachable = n - int(held_back.sum()) - self._excluded(rules, held_back)
         profit = self._measure(self._same_rule(e, found, rules), reachable)

@@ -38,6 +38,16 @@ def economics(
     )
 
 
+def from_ratios(guess: Economics, euro_ratio: np.ndarray) -> Economics:
+    """Replace the predicted extra margin by the one a profit-trained model expects.
+
+    euro_ratio is the extra margin per extra euro of cost, for every step up in voucher value.
+    The costs stay those of the two-step engine, because a budget needs euros and not ratios.
+    """
+    steps = np.diff(guess.cost, axis=1, prepend=0.0)
+    return Economics(np.cumsum(euro_ratio * np.maximum(steps, 0.0), axis=1), guess.cost)
+
+
 def realized_profit(
     y: np.ndarray,
     t: np.ndarray,

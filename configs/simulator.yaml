@@ -14,4 +14,5 @@ worlds:
   noisy:     { effect: 1.0, sleeping_dogs: 0.10, feature_noise: 1.0, experiment_share: 0.25 }
 models:
   response: { objective: binary, learning_rate: 0.05, num_leaves: 15, min_data_in_leaf: 300, lambda_l2: 5.0, feature_fraction: 0.8, rounds: 150 }
+  profit: { learning_rate: 0.05, num_leaves: 15, min_data_in_leaf: 300, lambda_l2: 5.0, feature_fraction: 0.8, rounds: 100 }
   threads: 4

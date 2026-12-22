@@ -133,7 +133,118 @@ def voucher_mix() -> None:
     save(fig, "voucher_mix")
 
 
-FIGURES = {"simulator_gaps": [simulator_budget, voucher_mix]}
+def model_ranking() -> None:
+    """Every ranking on one number: extra conversions kept at half of the voucher spend."""
+    data = load("effect_models_validation")
+    rows = [r for r in data["rows"] if r["ranking"] != "largest effect"]
+    fig, ax = plt.subplots(figsize=(8, 0.42 * len(rows) + 1.2))
+    for y, r in enumerate(rows):
+        k = r["kept_at_50"]
+        plain = r["model"] in ("Random", "Purchase probability")
+        color = MUTED if plain else BLUE
+        ax.plot([100 * k["low"], 100 * k["high"]], [y, y], color=color, alpha=0.4, linewidth=3)
+        ax.plot(100 * k["value"], y, "o", color=color, markersize=8)
+    names = [
+        r["model"] if r["learned_from"] == "nothing" else f"{r['model']}, from {r['learned_from']}s"
+        for r in rows
+    ]
+    ax.set_yticks(range(len(rows)), names, color=INK)
+    ax.invert_yaxis()
+    ax.axvline(50, color=MUTED, linewidth=1.5, linestyle=(0, (6, 4)))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}%"))
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("Extra conversions kept at half of the voucher spend, with 95% interval")
+    titled(
+        ax,
+        "How much each ranking keeps at half the spend",
+        f"Criteo validation data, {data['customers']:,} customers, five seeds",
+    )
+    save(fig, "model_ranking")
+
+
+def model_budget_curves() -> None:
+    data = load("effect_models_validation")
+    best = next(r for r in data["rows"] if r["ranking"] == "effect per voucher")
+    likely = next(r for r in data["rows"] if r["ranking"] == "likely buyers")
+    chance = next(r for r in data["rows"] if r["ranking"] == "random")
+    fig, ax = plt.subplots(figsize=(8, 4.6))
+    x = np.linspace(0, 100, 101)
+    for row, color, name in (
+        (best, BLUE, f"Most effect per voucher ({best['model']})"),
+        (likely, ORANGE, "Likely buyers first"),
+        (chance, MUTED, "Random order"),
+    ):
+        ax.plot(x, 100 * np.array(row["curve"]), color=color, label=name)
+    percent = FuncFormatter(lambda v, _: f"{v:.0f}%")
+    ax.xaxis.set_major_formatter(percent)
+    ax.yaxis.set_major_formatter(percent)
+    ax.set_xlabel("Share of the full voucher spend")
+    ax.set_xlim(0, 100)
+    ax.grid(axis="x", visible=False)
+    titled(ax, "Extra conversions kept for every budget", "Criteo validation data, five seeds")
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, -0.13), ncols=3, fontsize=9)
+    save(fig, "model_budget_curves")
+
+
+def calibration() -> None:
+    """Predicted against observed effect in ten groups, before and after calibration."""
+    data = load("effect_models_validation")["calibration"]["T-learner"]
+    fig, axes = plt.subplots(1, 2, figsize=(8, 4.2), sharex=True, sharey=True)
+    for ax, stage in zip(axes, ("before", "after"), strict=True):
+        groups = data[stage]["groups"]
+        x = 100 * np.array([g["predicted"] for g in groups])
+        y = 100 * np.array([g["observed"] for g in groups])
+        spread = 100 * np.array(
+            [[g["observed"] - g["low"], g["high"] - g["observed"]] for g in groups]
+        )
+        top = 1.05 * max(x.max(), y.max())
+        ax.plot([0, top], [0, top], color=MUTED, linewidth=1.5, linestyle=(0, (6, 4)))
+        ax.errorbar(x, y, spread.T, fmt="o", color=BLUE, ecolor=RAMP[0], elinewidth=3, markersize=7)
+        inside = round(10 * data[stage]["share_inside_interval"])
+        ax.set_title(
+            f"{stage.capitalize()} calibration: {inside} of 10 agree", loc="left", fontsize=11
+        )
+        ax.set_xlabel("Predicted extra conversions (points)")
+    axes[0].set_ylabel("Observed (points)")
+    save(fig, "calibration")
+
+
+def simulator_profit() -> None:
+    """True profit of the profit-trained plan minus the two-step plan, in every world."""
+    data = load("simulator_profit")
+    names = {"strong": "Strong effects", "weak": "Weak effects"}
+    names |= {"no_effect": "No effect", "noisy": "Noisy details, small test"}
+    fig, ax = plt.subplots(figsize=(8, 5))
+    ticks, labels = [], []
+    for i, row in enumerate(data["table"]):
+        y = i + i // 3
+        d = row["difference"]
+        color = AQUA if d["low"] > 0 else ORANGE if d["high"] < 0 else MUTED
+        ax.plot([d["low"], d["high"]], [y, y], color=color, alpha=0.4, linewidth=3)
+        ax.plot(d["value"], y, "o", color=color, markersize=8)
+        ticks.append(y)
+        labels.append(f"{names[row['world']]}, {row['spend']:.0%} spend")
+    ax.axvline(0, color=MUTED, linewidth=1.5, linestyle=(0, (6, 4)))
+    ax.set_yticks(ticks, labels, color=INK)
+    ax.invert_yaxis()
+    ax.grid(axis="y", visible=False)
+    ax.xaxis.set_major_formatter(
+        FuncFormatter(lambda v, _: f"{'−' if v < 0 else ''}€{abs(v):,.0f}")
+    )
+    ax.set_xlabel("Difference in true profit, with 95% interval over five simulated shops")
+    titled(
+        ax,
+        "Profit-trained model minus two-step engine",
+        "Right of zero, training for profit earns more. Grey: no clear difference",
+    )
+    save(fig, "simulator_profit")
+
+
+FIGURES = {
+    "simulator_gaps": [simulator_budget, voucher_mix],
+    "effect_models_validation": [model_ranking, model_budget_curves, calibration],
+    "simulator_profit": [simulator_profit],
+}
 
 
 def main() -> None:
