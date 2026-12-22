@@ -75,8 +75,10 @@ st.dataframe(
     hide_index=True,
     column_config={
         "Vouchers": st.column_config.NumberColumn(format="localized"),
-        c: st.column_config.NumberColumn(format="€%,d")
-        for c in ("Cost", "Expected profit", "Low", "High")
+        **{
+            c: st.column_config.NumberColumn(format="€%,d")
+            for c in ("Cost", "Expected profit", "Low", "High")
+        },
     },
     alt="Vouchers, cost and expected profit for the engine and four alternatives",
 )

@@ -23,7 +23,8 @@ with sync_playwright() as p:
         page.goto(f"{BASE}/{path}")
         page.get_by_test_id("stHeading").first.wait_for(timeout=120_000)
         page.wait_for_function(
-            "() => !document.querySelector('[data-testid=stStatusWidget],[data-testid=stSkeleton]')",
+            "() => !document.querySelector("
+            "'[data-testid=stStatusWidget],[data-testid=stSkeleton]')",
             timeout=120_000,
         )
         page.wait_for_timeout(2_000)
