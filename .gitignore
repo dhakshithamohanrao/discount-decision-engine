@@ -1,0 +1,34 @@
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+.coverage*
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+
+# Datasets and anything trained on them are never committed
+/data/
+/models/
+mlruns/
+mlflow.db
+
+# Java, jars and other downloads
+.cache/
+
+# Plans saved by the API
+plans.db
+
+# Secrets and cloud state
+.env
+*.tfstate*
+.terraform/
+*.tfvars
+
+# Editors
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
