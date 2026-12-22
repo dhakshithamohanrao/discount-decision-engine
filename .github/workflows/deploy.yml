@@ -1,0 +1,81 @@
+# Publishes the image after a green CI run on main, then releases it step by step:
+# start the new version without visitors, check its health, move the visitors, or switch it off.
+# It does nothing until the repository variable AZURE_DEPLOY is set to "true" (infra/README.md).
+name: Deploy
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write # sign in to Azure without a stored password
+
+concurrency:
+  group: deploy
+
+env:
+  IMAGE: ghcr.io/${{ github.repository }}
+  SHA: ${{ github.event.workflow_run.head_sha }}
+
+jobs:
+  image:
+    if: vars.AZURE_DEPLOY == 'true' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: { ref: "${{ github.event.workflow_run.head_sha }}" }
+      - uses: docker/login-action@v4.8.0
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ github.token }}" }
+      - uses: docker/build-push-action@v7.4.0
+        with:
+          context: .
+          file: infra/Dockerfile
+          push: true
+          tags: ${{ env.IMAGE }}:${{ env.SHA }},${{ env.IMAGE }}:latest
+
+  release:
+    needs: image
+    runs-on: ubuntu-latest
+    environment: production
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: api, path: /health, status: ok }
+          - { app: dashboard, path: /_stcore/health, status: ok }
+    env:
+      GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      APP: ${{ vars.AZURE_RESOURCE_GROUP }}-${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: { ref: "${{ github.event.workflow_run.head_sha }}" }
+      - uses: azure/login@v2.3.2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Keep visitors on the running version
+        run: |
+          live=$(az containerapp revision list -g "$GROUP" -n "$APP" \
+            --query "sort_by([?properties.trafficWeight > \`0\`], &properties.createdTime)[-1].name" -o tsv)
+          echo "LIVE=$live" >> "$GITHUB_ENV"
+          az containerapp ingress traffic set -g "$GROUP" -n "$APP" --revision-weight "$live=100"
+      - name: Start the new version without visitors
+        run: |
+          suffix="v${SHA::10}-${GITHUB_RUN_ATTEMPT}"
+          az containerapp update -g "$GROUP" -n "$APP" --image "$IMAGE:$SHA" --revision-suffix "$suffix"
+          echo "NEW=$APP--$suffix" >> "$GITHUB_ENV"
+      - name: Check its health
+        run: |
+          host=$(az containerapp revision show -g "$GROUP" -n "$APP" --revision "$NEW" --query properties.fqdn -o tsv)
+          python3 infra/check_health.py "https://$host${{ matrix.path }}" --minutes 6 --status "${{ matrix.status }}"
+      - name: Move the visitors to the new version
+        run: az containerapp ingress traffic set -g "$GROUP" -n "$APP" --revision-weight "$NEW=100"
+      - name: Switch off the failed version
+        if: failure() && env.NEW != ''
+        run: |
+          az containerapp ingress traffic set -g "$GROUP" -n "$APP" --revision-weight "$LIVE=100"
+          az containerapp revision deactivate -g "$GROUP" -n "$APP" --revision "$NEW"

@@ -31,3 +31,31 @@ jobs:
         with: { distribution: temurin, java-version: "17" }
       - run: uv sync --locked --all-extras
       - run: uv run pytest
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: docker/build-push-action@v7.4.0
+        with: { context: ., file: infra/Dockerfile, load: true, tags: "engine:test" }
+      - name: Start both apps and check their health
+        run: |
+          docker run -d --name api -p 8000:8000 engine:test
+          docker run -d --name dashboard -p 8501:8501 engine:test streamlit run app/dashboard.py \
+            --server.port 8501 --server.address 0.0.0.0 --server.headless true
+          python3 infra/check_health.py http://localhost:8000/health --minutes 3
+          python3 infra/check_health.py http://localhost:8501/_stcore/health --minutes 1
+          curl -sf -X POST localhost:8000/plans -H 'content-type: application/json' -d '{"budget_eur": 20000}'
+      - if: failure()
+        run: docker logs api; docker logs dashboard
+
+  terraform:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: infra/terraform } }
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: hashicorp/setup-terraform@v4.0.1
+        with: { terraform_version: "1.17.3" }
+      - run: terraform fmt -check -diff
+      - run: terraform init -backend=false
+      - run: terraform validate
