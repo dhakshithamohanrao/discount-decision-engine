@@ -61,6 +61,9 @@ extend-exclude = [".cache", "data"]
 select = ["E", "F", "I", "B", "UP", "N", "SIM"]
 ignore = ["N803", "N806"]  # X and T are the usual names in causal inference
 
+[tool.ruff.lint.per-file-ignores]
+"src/engine/figures.py" = ["E402", "E501"]
+
 [tool.mypy]
 python_version = "3.12"
 files = ["src", "jobs"]
