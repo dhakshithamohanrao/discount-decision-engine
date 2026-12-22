@@ -24,6 +24,33 @@ Budget €20,000, 100,000 customers, mean of five simulated shops. "Best possibl
 
 ![Who receives a voucher](../docs/images/voucher_mix.png)
 
+## Two-step engine or training for profit?
+
+Both approaches learn from the same test, use the same planner and get the same budget. They only differ in how they value a voucher. The numbers are true profits of the plan each one found, **before** the evidence rule, so that the choice of customers is compared and not the caution.
+
+<!-- table:profit_worlds -->
+| World | Spend | Two-step | Profit-trained | Difference |
+|---|---|---|---|---|
+| Strong effects | 25% | €16,980 | €18,977 | €1,997 (€1,571 to €2,422) |
+| Strong effects | 50% | €22,110 | €23,428 | €1,318 (€431 to €2,205) |
+| Strong effects | 75% | €21,704 | €23,167 | €1,462 (€395 to €2,530) |
+| Weak effects | 25% | −€2,062 | −€1,846 | €216 (−€618 to €1,050) |
+| Weak effects | 50% | −€2,062 | −€1,846 | €216 (−€618 to €1,050) |
+| Weak effects | 75% | −€2,062 | −€1,846 | €216 (−€618 to €1,050) |
+| No effect | 25% | −€6 | −€2,255 | −€2,249 (−€2,658 to −€1,839) |
+| No effect | 50% | −€6 | −€2,255 | −€2,249 (−€2,658 to −€1,839) |
+| No effect | 75% | −€6 | −€2,255 | −€2,249 (−€2,658 to −€1,839) |
+| Noisy details, small test | 25% | €4,113 | €7,816 | €3,704 (€2,818 to €4,589) |
+| Noisy details, small test | 50% | €5,413 | €9,108 | €3,696 (€2,329 to €5,062) |
+| Noisy details, small test | 75% | €4,265 | €9,101 | €4,836 (€3,181 to €6,492) |
+<!-- /table -->
+
+- **Strong effects, and noisy details:** training for profit earns clearly more at every budget.
+- **Weak effects:** no clear difference. Both plans would lose money, and the evidence rule stops both.
+- **No effect:** training for profit is clearly worse. Its ratio cannot fall to zero or below, so it still finds customers who seem worth a voucher. The evidence rule stopped this plan in all five shops. Without that rule, do not use the profit-trained model when vouchers may not work at all.
+
+![Difference between both approaches](../docs/images/simulator_profit.png)
+
 ## Rebuild
 
-`uv run python -m engine.studies.simulator_gaps`, then `uv run engine results`.
+`uv run python -m engine.studies.simulator_gaps` and `uv run python -m engine.studies.simulator_profit`, then `uv run engine results`.
