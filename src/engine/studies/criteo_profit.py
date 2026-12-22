@@ -24,6 +24,8 @@ from engine.data import lake
 from engine.evaluate.baselines import random_score
 from engine.evaluate.bootstrap import event_weights, summarize
 from engine.evaluate.uplift import Events, budget_curve, rank_position
+from engine.models.base import Prediction, TrainingData
+from engine.models.dr_learner import DRLearner, cross_fit_propensity
 from engine.models.gbm import BinnedTable, predict
 from engine.models.profit_learner import Step, sigmoid, train_step
 from engine.paths import MODELS, RESULTS
@@ -45,6 +47,7 @@ class Trainer:
     def __init__(self, config: dict[str, Any]) -> None:
         self.config = config
         self.table: lake.Table | None = None
+        self.propensity: dict[int, np.ndarray] = {}
 
     def _open(self) -> None:
         dataset = load_config("criteo")
@@ -72,10 +75,19 @@ class Trainer:
             step.booster.save_model(folder / "ratio.txt")
             extra = {"start": step.start}
         else:
-            for name, group in (("control", ~self.treated), ("treated", self.treated)):
-                rows = np.flatnonzero(group)
-                booster = self.binned.train(settings, y[rows], rows=rows, seed=seed)
-                booster.save_model(folder / f"{name}.txt")
+            t = self.treated.astype(np.int8)
+            data = TrainingData(self.table.x, self.binned, t, y, self.table.customer)
+            sizes = self.config["sizes"][size]
+            full = load_yaml("models")
+            full |= {"response": settings, "effect": full["effect"] | sizes}
+            if seed not in self.propensity:
+                self.propensity = {seed: cross_fit_propensity(data, full, seed)}
+            rows = np.flatnonzero(~self.treated)
+            control = self.binned.train(settings, y[rows], rows=rows, seed=seed)
+            learner = DRLearner(None, self.propensity[seed])  # type: ignore[arg-type]
+            learner.fit(data, full, seed)
+            control.save_model(folder / "control.txt")
+            learner.effect.save_model(folder / "effect.txt")
             extra = {}
         seconds = round(time.perf_counter() - start, 1)
         (folder / "done.json").write_text(json.dumps(extra | {"seconds": seconds}))
@@ -90,8 +102,8 @@ def score(folder: Path, x: np.ndarray, threads: int) -> dict[str, np.ndarray]:
         step = Step(lgb.Booster(model_file=folder / "ratio.txt"), start)
         return {"ratio": sigmoid(predict(step.booster, x, threads=threads) + start)}
     p0 = predict(lgb.Booster(model_file=folder / "control.txt"), x, threads=threads)
-    p1 = predict(lgb.Booster(model_file=folder / "treated.txt"), x, threads=threads)
-    return {"ratio": (p1 - p0) / np.maximum(p1, 1e-7), "p0": p0}
+    effect = predict(lgb.Booster(model_file=folder / "effect.txt"), x, threads=threads)
+    return {"ratio": Prediction(p0, effect).per_cost(), "p0": p0}
 
 
 def tune(config: dict[str, Any]) -> dict[str, Any]:

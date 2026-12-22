@@ -188,7 +188,7 @@ def model_budget_curves() -> None:
 
 def calibration() -> None:
     """Predicted against observed effect in ten groups, before and after calibration."""
-    data = load("effect_models_validation")["calibration"]["T-learner"]
+    data = load("effect_models_validation")["calibration"]["DR-learner"]
     fig, axes = plt.subplots(1, 2, figsize=(8, 4.2), sharex=True, sharey=True)
     for ax, stage in zip(axes, ("before", "after"), strict=True):
         groups = data[stage]["groups"]

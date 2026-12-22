@@ -10,7 +10,7 @@ sizes:
   small:  { num_leaves: 7, rounds: 80 }
   medium: { num_leaves: 15, rounds: 150 }
   large:  { num_leaves: 31, rounds: 250 }
-two_step:                     # a T-learner: one purchase model per group, then divide
+two_step:                     # the DR-learner, best two-step model in phase 2 (decision 003)
   objective: binary
   learning_rate: 0.05
   min_data_in_leaf: 1000
