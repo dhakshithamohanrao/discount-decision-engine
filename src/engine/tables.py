@@ -75,12 +75,14 @@ def _spends(name: str) -> str:
             percent(r["profit"]),
             percent(r["two_step"]),
             percent(r["likely_buyers"]),
+            percent(r["likely_buyers_conversions"]),
             percent(r["random"]),
             percent(r["profit_minus_two_step"], signed=True),
         ]
         for r in load(name)["table"]
     ]
-    header = ["Voucher spend", "Profit-trained", "Two-step", "Likely buyers", "Random"]
+    header = ["Voucher spend", "Profit-trained", "Two-step", "Likely buyers"]
+    header += ["Likely buyers, from conversions", "Random"]
     return markdown([*header, "Profit-trained minus two-step"], rows)
 
 

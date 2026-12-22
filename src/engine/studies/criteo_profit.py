@@ -34,7 +34,8 @@ APPROACHES = ("two_step", "profit")
 NAMES = {
     "two_step": "Two-step engine",
     "profit": "Profit-trained model",
-    "likely_buyers": "Likely buyers",
+    "likely_buyers": "Likely buyers",  # from visits, the stronger version on validation
+    "likely_buyers_conversions": "Likely buyers, learned from conversions",
     "random": "Random customers",
 }
 REPEATS = 1000
@@ -150,10 +151,12 @@ def compare(config: dict[str, Any], chosen: dict[str, Any], split: str) -> dict[
     for index, seed in enumerate(seeds):
         two = score(trainer.folder("two_step", **chosen["two_step"], seed=seed), table.x, 8)
         own = score(trainer.folder("profit", **chosen["profit"], seed=seed), table.x, 8)
+        likely = MODELS / "criteo" / f"seed{seed}" / "conversion" / "response" / "response.txt"
         scores = {
             "two_step": two["ratio"],
             "profit": own["ratio"],
             "likely_buyers": two["p0"],
+            "likely_buyers_conversions": predict(lgb.Booster(model_file=likely), table.x),
             "random": random_score(len(table), seed),
         }
         for name, values in scores.items():
