@@ -2,6 +2,8 @@
   "version": "2.0.0",
   "tasks": [
     { "label": "Data: prepare and report", "type": "shell", "command": "uv run engine data", "problemMatcher": [] },
+    { "label": "Dashboard", "type": "shell", "command": "uv run streamlit run app/dashboard.py", "isBackground": true, "problemMatcher": [] },
+    { "label": "Results: redraw charts and tables", "type": "shell", "command": "uv run engine results", "problemMatcher": [] },
     { "label": "Tests", "type": "shell", "command": "uv run pytest", "group": "test", "problemMatcher": [] },
     { "label": "Lint and types", "type": "shell", "command": "uv run ruff check . ; uv run mypy", "problemMatcher": [] }
   ]

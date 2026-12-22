@@ -28,8 +28,10 @@ from engine.evaluate.uplift import (
     budget_curve,
     rank_position,
 )
-from engine.models.base import Prediction
+from engine.models.base import Prediction, TrainingData
 from engine.models.calibrate import cross_calibrate
+from engine.models.dr_learner import cross_fit_propensity
+from engine.models.gbm import BinnedTable
 from engine.paths import RESULTS, ROOT
 from engine.studies.effect_models import LABELS, folder, load_predictions
 
@@ -150,6 +152,36 @@ def calibration(config: DatasetConfig, split: str, seed: int, outcome: str = "co
     return result
 
 
+def propensity_sensitivity(
+    config: DatasetConfig, split: str, seed: int, outcome: str = "conversion"
+) -> dict:
+    """Does the tiny imbalance between the groups change the picture? Reweight and compare.
+
+    A customer's chance of treatment is predicted from the features, by a model that did not
+    see the customer. Weighting by one over that chance removes the imbalance.
+    """
+    table = lake.load(config, split)
+    y, t = table.y[outcome], (table.t > 0).astype(np.int8)
+    settings = load_yaml("models")
+    binned = BinnedTable(table.x, config.features, settings["threads"])
+    data = TrainingData(table.x, binned, t, y, table.customer)
+    chance = np.clip(cross_fit_propensity(data, settings, seed), 0.01, 0.99)
+    plain, weighted = Events.of(y, t), Events.of(y, t, chance)
+    rows = []
+    for model, label, rule, score in rankings(config.name, seed, split, len(y)):
+        position = rank_position(score, seed)
+        rows.append(
+            {
+                "model": model,
+                "learned_from": label,
+                "ranking": rule,
+                "plain": budget_curve(position, plain).extra_kept_at_spend(0.5),
+                "weighted": budget_curve(position, weighted).extra_kept_at_spend(0.5),
+            }
+        )
+    return {"seed": seed, "rows": rows}
+
+
 def log_to_mlflow(config: DatasetConfig, result: dict) -> None:
     """One MLflow run per model, label and seed, with data hash, seed and settings."""
     import mlflow
@@ -174,6 +206,7 @@ def main() -> None:
     seeds = load_yaml("models")["seeds"]
     result = compare(config, "validation", seeds)
     result["calibration"] = calibration(config, "validation", seeds[0])
+    result["sensitivity"] = propensity_sensitivity(config, "validation", seeds[0])
     RESULTS.mkdir(parents=True, exist_ok=True)
     path = RESULTS / "effect_models_validation.json"
     path.write_text(json.dumps(result, indent=1), encoding="utf-8", newline="\n")
@@ -184,6 +217,8 @@ def main() -> None:
             f"{k['value']:.3f} [{k['low']:.3f}, {k['high']:.3f}]"
             f"  top20 {r['kept_top20']['value']:.3f}  qini {r['qini']['value']:.4f}"
         )
+    moved = [abs(r["weighted"] - r["plain"]) for r in result["sensitivity"]["rows"]]
+    print(f"largest change with propensity weights: {max(moved):.4f}")
     log_to_mlflow(config, result)
 
 

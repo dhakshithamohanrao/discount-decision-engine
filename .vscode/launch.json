@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "name": "API", "type": "debugpy", "request": "launch", "module": "uvicorn", "args": ["engine.api.main:app"] },
+    { "name": "Dashboard", "type": "debugpy", "request": "launch", "module": "streamlit", "args": ["run", "app/dashboard.py"] },
+    { "name": "Current test file", "type": "debugpy", "request": "launch", "module": "pytest", "args": ["${file}"] }
+  ]
+}
