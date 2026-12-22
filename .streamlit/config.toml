@@ -1,0 +1,21 @@
+[server]
+headless = true
+
+[client]
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+baseRadius = "8px"
+paddingTop = "3.5rem"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#1f6fd0"
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+
+[theme.dark]
+primaryColor = "#338ced"
+chartCategoricalColors = ["#338ced", "#e76624", "#00a888", "#d28e05", "#e24d8b", "#0aac23", "#9887ef", "#eb6263"]

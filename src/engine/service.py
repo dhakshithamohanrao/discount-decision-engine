@@ -229,3 +229,60 @@ def summarize_plan(shop: Shop, plan: Plan) -> dict[str, Any]:
             for a in plan.alternatives
         ],
     }
+
+
+def explain(shop: Shop, request: PlanRequest, plan: Plan) -> dict[str, dict[str, int]]:
+    """Count customers by the reason for what they receive."""
+    planner = shop.planner(request.margin_factor)
+    margin = shop.margin_eur * request.margin_factor
+    e = planner.economics(shop.probabilities, margin)
+    excluded = np.zeros(shop.customers, dtype=bool)
+    excluded[list(request.excluded_customers)] = True
+    rules = Rules(
+        request.budget_eur,
+        None,
+        request.min_margin_after_voucher_eur,
+        tuple(float(v) for v in request.vouchers_eur),
+    )
+    allowed = rules.allowed(margin, shop.levels_eur)
+    worth_it = (np.where(allowed, e.profit, -np.inf) > 0).any(axis=1)
+    hurts = (e.extra_margin[:, 0] <= 0) & ~worth_it
+    reasons = {
+        "Gets a voucher": plan.level > 0,
+        "Random control group": plan.held_back,
+        "Excluded by you": excluded,
+        "Margin too small for any voucher": ~allowed.any(axis=1),
+        "A voucher would not add purchases": hurts,
+        "A voucher would cost more than it earns": ~worth_it,
+        "Worth it, but the budget or contact limit is used up": np.ones(shop.customers, dtype=bool),
+    }
+    result: dict[str, dict[str, int]] = {}
+    left = np.ones(shop.customers, dtype=bool)
+    for name, group in reasons.items():
+        rows = left & group
+        result[name] = {"customers": int(rows.sum())}
+        left &= ~group
+    return result
+
+
+def groups_by(shop: Shop, plan: Plan, feature: str, groups: int = 5) -> list[dict[str, Any]]:
+    """Voucher shares and average predictions for equal groups of a customer detail."""
+    values = shop.world.customers.x[:, FEATURES.index(feature)]
+    edges = np.unique(np.quantile(values, np.linspace(0, 1, groups + 1)))
+    place = np.clip(np.searchsorted(edges, values, side="right") - 1, 0, len(edges) - 2)
+    p = shop.probabilities
+    result = []
+    for g in range(len(edges) - 1):
+        rows = place == g
+        counts = np.bincount(plan.level[rows], minlength=len(shop.levels_eur) + 1) / rows.sum()
+        result.append(
+            {
+                "from": float(edges[g]),
+                "to": float(edges[g + 1]),
+                "customers": int(rows.sum()),
+                "buys_without": float(p[rows, 0].mean()),
+                "extra_with_smallest": float((p[rows, 1] - p[rows, 0]).mean()),
+                **{f"€{v:g}": float(c) for v, c in zip(shop.levels_eur, counts[1:], strict=True)},
+            }
+        )
+    return result
