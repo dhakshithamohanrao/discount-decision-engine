@@ -49,3 +49,15 @@ def test_rows_with_gaps_or_impossible_labels_are_counted_and_removed(spark, tmp_
     impossible = GOOD.replace("1,0,1,0\n", "1,7,1,0\n")
     result = _run(spark, tmp_path, HEADER + GOOD + gap + impossible)
     assert (result["rows_written"], result["rows_rejected"]) == (1, 2)
+
+
+def test_rows_that_are_equal_in_32_bit_get_the_same_split(spark, tmp_path):
+    """Models read 32-bit numbers, so rows that differ only beyond that are duplicates."""
+    pairs = "".join(
+        GOOD.replace("1.5", f"{i}.123456789", 1) + GOOD.replace("1.5", f"{i}.123456788", 1)
+        for i in range(10, 60)
+    )
+    _run(spark, tmp_path, HEADER + pairs)
+    lake = pl.read_parquet(tmp_path / "lake" / "**/*.parquet", hive_partitioning=True)
+    assert lake.group_by("f0").agg(pl.col("split").n_unique())["split"].max() == 1
+    assert lake["feature_hash"].n_unique() == 50

@@ -90,15 +90,11 @@ def prepare(spark: SparkSession, config: DatasetConfig, source: Path, target: Pa
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--dataset", default="criteo")
-    parser.add_argument("--cores", type=int, default=4)
-    parser.add_argument("--memory", default="2g")
     parser.add_argument("--ui", action="store_true", help="serve the Spark page on port 4040")
     args = parser.parse_args()
     config = load_config(args.dataset)
     source = download(config.source)
-    spark = spark_session(
-        f"prepare-{config.name}", cores=args.cores, memory=args.memory, ui=args.ui
-    )
+    spark = spark_session(f"prepare-{config.name}", ui=args.ui)
     try:
         result = prepare(spark, config, source, LAKE / config.name)
     finally:

@@ -17,8 +17,11 @@ def add_split(frame: DataFrame, config: DatasetConfig) -> DataFrame:
     from pyspark.sql import functions as sf
 
     share = config.split
+    # Hash the 32-bit values, because that is what the models read. Two rows that differ only in
+    # the 9th digit are the same customer to a model. Hashing the 64-bit text values instead put
+    # 0.5 million such rows at risk of crossing splits.
     # -0.0 and 0.0 are equal numbers with different bytes, so adding 0.0 makes them hash alike.
-    columns = [(sf.col(c).cast("double") + sf.lit(0.0)) for c in config.features]
+    columns = [(sf.col(c).cast("float") + sf.lit(0.0).cast("float")) for c in config.features]
     bucket = sf.pmod(sf.xxhash64(sf.lit(share.salt), *columns), sf.lit(100))
     return frame.withColumn("feature_hash", sf.xxhash64(*columns)).withColumn(
         "split",

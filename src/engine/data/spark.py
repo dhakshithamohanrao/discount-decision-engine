@@ -24,19 +24,25 @@ _LOCAL_FS_URL = (
 _LOCAL_FS_SHA256 = "e0cc30fb0531eb0b59468dc0abf5b257533d2365b5e9f45e795edd707aa78c62"
 
 
-def spark_session(app: str, *, cores: int = 4, memory: str = "2g", ui: bool = False) -> SparkSession:
+def spark_session(
+    app: str, *, cores: int | None = None, memory: str | None = None, ui: bool = False
+) -> SparkSession:
+    """Four cores and 2 GB by default. Set ENGINE_SPARK_CORES and ENGINE_SPARK_MEMORY to change."""
     import pyspark
     from pyspark.sql import SparkSession
 
     os.environ["JAVA_HOME"] = str(java_home())
     os.environ["SPARK_HOME"] = str(Path(pyspark.__file__).parent)
     os.environ["PYSPARK_PYTHON"] = sys.executable
+    cores = cores or int(os.environ.get("ENGINE_SPARK_CORES", 4))
+    memory = memory or os.environ.get("ENGINE_SPARK_MEMORY", "2g")
     scratch = CACHE / "spark"
     scratch.mkdir(parents=True, exist_ok=True)
     builder = (
         SparkSession.builder.appName(app)
         .master(f"local[{cores}]")
         .config("spark.driver.memory", memory)
+        .config("spark.driver.extraJavaOptions", "-XX:+UseSerialGC")  # the smallest footprint
         .config("spark.driver.host", "127.0.0.1")
         .config("spark.driver.bindAddress", "127.0.0.1")
         .config("spark.local.dir", str(scratch))
