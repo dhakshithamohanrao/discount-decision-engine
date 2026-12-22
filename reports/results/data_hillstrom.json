@@ -1,0 +1,181 @@
+{
+  "dataset": "hillstrom",
+  "layer": "Real e-mails (Hillstrom). A small dataset for automated tests.",
+  "source_sha256": "bab6578f60db5d792f1c2372c502f029152a5249cf5ea84390f3b7f885d7234f",
+  "checks": [
+    {
+      "check_name": "row count",
+      "observed": 64000.0,
+      "expected": 64000.0,
+      "passed": true,
+      "file": "01_row_count.sql"
+    },
+    {
+      "check_name": "share treated",
+      "observed": 0.66709375,
+      "expected": 0.667,
+      "passed": true,
+      "file": "02_treated_share.sql"
+    },
+    {
+      "check_name": "visit rate, group 0",
+      "observed": 0.10616727682343002,
+      "expected": 0.1062,
+      "passed": true,
+      "file": "03_rates_by_group.sql"
+    },
+    {
+      "check_name": "visit rate, group 1",
+      "observed": 0.18275684047496127,
+      "expected": 0.1828,
+      "passed": true,
+      "file": "03_rates_by_group.sql"
+    },
+    {
+      "check_name": "visit rate, group 2",
+      "observed": 0.151400383410483,
+      "expected": 0.1514,
+      "passed": true,
+      "file": "03_rates_by_group.sql"
+    },
+    {
+      "check_name": "unique feature rows",
+      "observed": 56209.0,
+      "expected": null,
+      "passed": true,
+      "file": "04_unique_customers.sql"
+    },
+    {
+      "check_name": "feature rows in two splits",
+      "observed": 0.0,
+      "expected": 0.0,
+      "passed": true,
+      "file": "05_no_customer_in_two_splits.sql"
+    },
+    {
+      "check_name": "conversions without a visit",
+      "observed": 0.0,
+      "expected": 0.0,
+      "passed": true,
+      "file": "06_no_conversion_without_visit.sql"
+    },
+    {
+      "check_name": "control customers exposed",
+      "observed": 0.0,
+      "expected": 0.0,
+      "passed": true,
+      "file": "07_control_stays_untreated.sql"
+    },
+    {
+      "check_name": "share in test",
+      "observed": 0.201453125,
+      "expected": 0.2,
+      "passed": true,
+      "file": "08_split_shares.sql"
+    },
+    {
+      "check_name": "share in train",
+      "observed": 0.597078125,
+      "expected": 0.6,
+      "passed": true,
+      "file": "08_split_shares.sql"
+    },
+    {
+      "check_name": "share in validation",
+      "observed": 0.20146875,
+      "expected": 0.2,
+      "passed": true,
+      "file": "08_split_shares.sql"
+    }
+  ],
+  "effect_per_euro": [
+    {
+      "rank": 1,
+      "customer_group": 1,
+      "customers": 12798,
+      "control_per_1000": 3.751,
+      "treated_per_1000": 8.322,
+      "extra_per_1000": 4.571,
+      "cost_eur_per_1000": 41.61,
+      "extra_per_euro": 0.1099,
+      "cumulative_effect_pct": 18.5
+    },
+    {
+      "rank": 2,
+      "customer_group": 2,
+      "customers": 12801,
+      "control_per_1000": 4.257,
+      "treated_per_1000": 8.865,
+      "extra_per_1000": 4.608,
+      "cost_eur_per_1000": 44.33,
+      "extra_per_euro": 0.104,
+      "cumulative_effect_pct": 37.1
+    },
+    {
+      "rank": 3,
+      "customer_group": 3,
+      "customers": 12798,
+      "control_per_1000": 4.16,
+      "treated_per_1000": 8.5,
+      "extra_per_1000": 4.34,
+      "cost_eur_per_1000": 42.5,
+      "extra_per_euro": 0.1021,
+      "cumulative_effect_pct": 54.7
+    },
+    {
+      "rank": 4,
+      "customer_group": 5,
+      "customers": 12805,
+      "control_per_1000": 7.796,
+      "treated_per_1000": 15.866,
+      "extra_per_1000": 8.07,
+      "cost_eur_per_1000": 79.33,
+      "extra_per_euro": 0.1017,
+      "cumulative_effect_pct": 87.4
+    },
+    {
+      "rank": 5,
+      "customer_group": 4,
+      "customers": 12798,
+      "control_per_1000": 8.702,
+      "treated_per_1000": 11.818,
+      "extra_per_1000": 3.117,
+      "cost_eur_per_1000": 59.09,
+      "extra_per_euro": 0.0527,
+      "cumulative_effect_pct": 100.0
+    }
+  ],
+  "spark": {
+    "rows": 64000,
+    "unique feature rows": 56209,
+    "rows, group 0": 21306,
+    "visit count, group 0": 2262,
+    "conversion count, group 0": 122,
+    "rows, group 1": 21307,
+    "visit count, group 1": 3894,
+    "conversion count, group 1": 267,
+    "rows, group 2": 21387,
+    "visit count, group 2": 3238,
+    "conversion count, group 2": 189
+  },
+  "randomization": {
+    "rows_train": 38213,
+    "rows_held_out": 12894,
+    "auc": 0.49013776075772353,
+    "auc_low": 0.47958521693625916,
+    "auc_high": 0.500690304579188,
+    "standardized_differences": {
+      "recency": -0.0020430061406988323,
+      "history": -0.0025356838704448195,
+      "mens": 0.032448260624228974,
+      "womens": -0.03278694878943198,
+      "zip_code": -0.015016659834550302,
+      "newbie": -0.007347077065829051,
+      "channel": -0.008545204557307985
+    },
+    "largest_difference": [
+      "womens",
+      -0.03278694878943198
+    ]
+  }
+}

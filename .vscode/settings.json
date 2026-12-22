@@ -1,0 +1,6 @@
+{
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests"],
+  "files.watcherExclude": { "**/.cache/**": true, "**/data/**": true, "**/.venv/**": true },
+  "search.exclude": { "**/.cache": true, "**/data": true }
+}

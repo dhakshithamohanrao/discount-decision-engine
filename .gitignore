@@ -32,3 +32,4 @@ plans.db
 !.vscode/settings.json
 !.vscode/launch.json
 !.vscode/tasks.json
+hs_err_pid*.log

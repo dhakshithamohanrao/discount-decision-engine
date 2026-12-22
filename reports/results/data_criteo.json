@@ -1,0 +1,204 @@
+{
+  "dataset": "criteo",
+  "layer": "Real ads (Criteo uplift v2.1). No vouchers, prices or euros.",
+  "source_sha256": "2716e1bf0fd157a93b5bf86924d9088419dfbac2022c6cd90030220634f616dc",
+  "checks": [
+    {
+      "check_name": "row count",
+      "observed": 13979592.0,
+      "expected": 13979592.0,
+      "passed": true,
+      "file": "01_row_count.sql"
+    },
+    {
+      "check_name": "share treated",
+      "observed": 0.8500001287591226,
+      "expected": 0.85,
+      "passed": true,
+      "file": "02_treated_share.sql"
+    },
+    {
+      "check_name": "conversion rate, group 0",
+      "observed": 0.0019375880152813366,
+      "expected": 0.00194,
+      "passed": true,
+      "file": "03_rates_by_group.sql"
+    },
+    {
+      "check_name": "conversion rate, group 1",
+      "observed": 0.0030894610674129645,
+      "expected": 0.00309,
+      "passed": true,
+      "file": "03_rates_by_group.sql"
+    },
+    {
+      "check_name": "visit rate, group 0",
+      "observed": 0.03820095691954503,
+      "expected": 0.0382,
+      "passed": true,
+      "file": "03_rates_by_group.sql"
+    },
+    {
+      "check_name": "visit rate, group 1",
+      "observed": 0.048543360048743316,
+      "expected": 0.0485,
+      "passed": true,
+      "file": "03_rates_by_group.sql"
+    },
+    {
+      "check_name": "unique feature rows",
+      "observed": 11859441.0,
+      "expected": 11859441.0,
+      "passed": true,
+      "file": "04_unique_customers.sql"
+    },
+    {
+      "check_name": "feature rows in two splits",
+      "observed": 0.0,
+      "expected": 0.0,
+      "passed": true,
+      "file": "05_no_customer_in_two_splits.sql"
+    },
+    {
+      "check_name": "conversions without a visit",
+      "observed": 0.0,
+      "expected": 0.0,
+      "passed": true,
+      "file": "06_no_conversion_without_visit.sql"
+    },
+    {
+      "check_name": "control customers exposed",
+      "observed": 0.0,
+      "expected": 0.0,
+      "passed": true,
+      "file": "07_control_stays_untreated.sql"
+    },
+    {
+      "check_name": "share in test",
+      "observed": 0.19991513343164807,
+      "expected": 0.2,
+      "passed": true,
+      "file": "08_split_shares.sql"
+    },
+    {
+      "check_name": "share in train",
+      "observed": 0.6000545652548372,
+      "expected": 0.6,
+      "passed": true,
+      "file": "08_split_shares.sql"
+    },
+    {
+      "check_name": "share in validation",
+      "observed": 0.20003030131351474,
+      "expected": 0.2,
+      "passed": true,
+      "file": "08_split_shares.sql"
+    }
+  ],
+  "effect_per_euro": [
+    {
+      "rank": 1,
+      "customer_group": 2,
+      "customers": 1886482,
+      "control_per_1000": 8.248,
+      "treated_per_1000": 13.685,
+      "extra_per_1000": 5.437,
+      "cost_eur_per_1000": 68.42,
+      "extra_per_euro": 0.0795,
+      "cumulative_effect_pct": 70.0
+    },
+    {
+      "rank": 2,
+      "customer_group": 3,
+      "customers": 2795869,
+      "control_per_1000": 1.578,
+      "treated_per_1000": 2.386,
+      "extra_per_1000": 0.809,
+      "cost_eur_per_1000": 11.93,
+      "extra_per_euro": 0.0678,
+      "cumulative_effect_pct": 85.5
+    },
+    {
+      "rank": 3,
+      "customer_group": 4,
+      "customers": 2795426,
+      "control_per_1000": 0.61,
+      "treated_per_1000": 0.778,
+      "extra_per_1000": 0.167,
+      "cost_eur_per_1000": 3.89,
+      "extra_per_euro": 0.043,
+      "cumulative_effect_pct": 88.7
+    },
+    {
+      "rank": 4,
+      "customer_group": 1,
+      "customers": 3705545,
+      "control_per_1000": 1.488,
+      "treated_per_1000": 1.87,
+      "extra_per_1000": 0.381,
+      "cost_eur_per_1000": 9.35,
+      "extra_per_euro": 0.0408,
+      "cumulative_effect_pct": 98.3
+    },
+    {
+      "rank": 5,
+      "customer_group": 5,
+      "customers": 2796270,
+      "control_per_1000": 0.363,
+      "treated_per_1000": 0.45,
+      "extra_per_1000": 0.087,
+      "cost_eur_per_1000": 2.25,
+      "extra_per_euro": 0.0387,
+      "cumulative_effect_pct": 100.0
+    }
+  ],
+  "spark": {
+    "rows": 13979592,
+    "unique feature rows": 11859441,
+    "rows, group 0": 2096937,
+    "visit count, group 0": 80105,
+    "conversion count, group 0": 4063,
+    "exposure count, group 0": 0,
+    "rows, group 1": 11882655,
+    "visit count, group 1": 576824,
+    "conversion count, group 1": 36711,
+    "exposure count, group 1": 428212
+  },
+  "polars": {
+    "rows": 13979592,
+    "unique feature rows": 11859441,
+    "rows, group 0": 2096937,
+    "visit count, group 0": 80105,
+    "conversion count, group 0": 4063,
+    "exposure count, group 0": 0,
+    "rows, group 1": 11882655,
+    "visit count, group 1": 576824,
+    "conversion count, group 1": 36711,
+    "exposure count, group 1": 428212
+  },
+  "randomization": {
+    "rows_train": 8388518,
+    "rows_held_out": 2796342,
+    "auc": 0.5120910626131967,
+    "auc_low": 0.5111509679302741,
+    "auc_high": 0.5130311572961193,
+    "standardized_differences": {
+      "f0": -0.0039332135969126795,
+      "f1": 0.025245988894618283,
+      "f2": -0.009868443030771385,
+      "f3": -0.05021421052380484,
+      "f4": 0.008321687136780687,
+      "f5": -0.032605383690928545,
+      "f6": -0.04354274451626462,
+      "f7": 0.024934522807359756,
+      "f8": -0.020485039472691684,
+      "f9": 0.02287951057956089,
+      "f10": 0.009895294626311576,
+      "f11": -0.00716698532537652
+    },
+    "largest_difference": [
+      "f3",
+      -0.05021421052380484
+    ]
+  }
+}
