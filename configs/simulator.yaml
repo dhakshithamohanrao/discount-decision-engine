@@ -1,0 +1,17 @@
+# The simulated shop. These numbers were fixed before the optimizer was written, so the worlds
+# could not be adjusted until the engine wins. All four are always reported.
+name: simulator
+layer: Simulated customers. The true effects are known because we made them up.
+levels_eur: [5, 10, 15]
+message_cost_eur: 0.05
+customers: 100000             # people the plan is made for
+experiment: 200000            # people in the randomized test the models learn from
+experiment_split: { train: 60, calibration: 20, evaluation: 20 }
+worlds:
+  strong:    { effect: 1.0, sleeping_dogs: 0.10, feature_noise: 0.0, experiment_share: 1.0 }
+  weak:      { effect: 0.4, sleeping_dogs: 0.10, feature_noise: 0.0, experiment_share: 1.0 }
+  no_effect: { effect: 0.0, sleeping_dogs: 0.0, feature_noise: 0.0, experiment_share: 1.0 }
+  noisy:     { effect: 1.0, sleeping_dogs: 0.10, feature_noise: 1.0, experiment_share: 0.25 }
+models:
+  response: { objective: binary, learning_rate: 0.05, num_leaves: 15, min_data_in_leaf: 300, lambda_l2: 5.0, feature_fraction: 0.8, rounds: 150 }
+  threads: 4
