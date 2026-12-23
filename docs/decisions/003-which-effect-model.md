@@ -18,3 +18,7 @@ The [full table](../../reports/effect_models_report.md) has every model and inte
 
 - Weighting for the small imbalance between the groups moves single results by up to 7 points. The leading rankings stay in front, and likely buyers fall further behind.
 - The predicted effects agree with the observed ones in 7 to 9 of 10 customer groups. Calibration helps the DR-learner and does not help the T-learner.
+
+## Added later: the causal forest
+
+The causal forests finished after this decision and after the final test, because the computer ran short of memory. They changed no choice. A forest trained on 500,000 customers keeps 59% at half the spend: better than likely buyers, below the DR-learner's 69%. A different family of models therefore agrees that effect per voucher is the right ranking. The forests saw 6% of the training customers, so this is not a fair contest between model families.

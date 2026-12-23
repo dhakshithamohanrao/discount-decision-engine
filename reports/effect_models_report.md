@@ -16,11 +16,15 @@
 | DR-learner | conversion | effect per voucher | 62.8 (57.0 to 69.5) | 2.8 (1.2 to 4.4) | -0.112 | -0.004 |
 | X-learner | conversion | effect per voucher | 62.0 (55.8 to 68.1) | 7.5 (4.9 to 10.7) | -0.090 | -0.003 |
 | T-learner | conversion | effect per voucher | 60.5 (54.3 to 67.9) | 22.2 (16.5 to 28.3) | -0.011 | -0.000 |
+| Causal forest | conversion | effect per voucher | 58.7 (52.0 to 66.6) | 7.0 (−1.0 to 19.8) | -0.092 | -0.003 |
+| Causal forest | visit | effect per voucher | 58.5 (50.7 to 66.6) | 6.0 (2.3 to 11.6) | -0.123 | -0.004 |
+| Causal forest | visit | largest effect | 56.8 (48.9 to 64.8) | 95.0 (91.6 to 98.4) | 0.196 | 0.006 |
 | T-learner | conversion | largest effect | 52.2 (46.0 to 58.3) | 86.5 (80.6 to 93.4) | 0.158 | 0.005 |
 | Random | nothing | random | 50.0 (41.7 to 56.9) | 20.2 (12.4 to 26.8) | -0.001 | -0.000 |
 | DR-learner | conversion | largest effect | 49.0 (42.8 to 54.7) | 92.7 (88.5 to 96.8) | 0.192 | 0.006 |
 | X-learner | conversion | largest effect | 48.5 (42.7 to 53.3) | 93.2 (89.8 to 97.0) | 0.194 | 0.006 |
 | Purchase probability | visit | likely buyers | 47.8 (42.1 to 53.0) | 95.0 (92.3 to 98.1) | 0.200 | 0.006 |
+| Causal forest | conversion | largest effect | 44.0 (35.7 to 51.7) | 92.4 (88.5 to 96.1) | 0.190 | 0.006 |
 | Purchase probability | conversion | likely buyers | 41.9 (36.3 to 47.3) | 95.9 (93.2 to 98.7) | 0.204 | 0.007 |
 <!-- /table -->
 
