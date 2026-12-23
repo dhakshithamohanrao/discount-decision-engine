@@ -1,6 +1,6 @@
 """Record what happens on the plan page while the budget changes.
 
-uv run streamlit run app/dashboard.py --server.port 8517
+uv run streamlit run app/dashboard.py
 uv run --with playwright python tools/budget_gif.py
 """
 
@@ -18,7 +18,7 @@ frames, durations = [], []
 with sync_playwright() as p:
     browser = p.chromium.launch(channel="chrome")
     page = browser.new_page(viewport={"width": 1200, "height": 960})
-    page.goto("http://127.0.0.1:8517")
+    page.goto("http://127.0.0.1:8501")
     page.get_by_test_id("stMetric").first.wait_for(timeout=120_000)
 
     def shoot(milliseconds: int) -> None:

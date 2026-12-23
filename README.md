@@ -22,7 +22,7 @@ Share of all extra sales kept, in %, with 95% intervals. The difference between 
 
 Shops often send vouchers to the customers who are most likely to buy. Many of them would have bought anyway, so the voucher costs money and changes nothing. The engine looks for customers who buy *because of* the voucher, picks the voucher value, and stops when more budget no longer pays.
 
-![The dashboard](docs/images/dashboard_plan.png)
+![Changing the budget in the dashboard](docs/gifs/budget.gif)
 
 ## Three data layers, never mixed
 

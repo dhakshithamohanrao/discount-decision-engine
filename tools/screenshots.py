@@ -1,6 +1,6 @@
 """Take the README screenshots from a running dashboard.
 
-    uv run streamlit run app/dashboard.py --server.port 8517
+    uv run streamlit run app/dashboard.py
     uv run --with playwright python tools/screenshots.py
 
 Uses the installed Google Chrome, so no extra browser is downloaded.
@@ -12,7 +12,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 IMAGES = Path(__file__).parents[1] / "docs" / "images"
-BASE = "http://127.0.0.1:8517"
+BASE = "http://127.0.0.1:8501"
 ONLY = sys.argv[1:]  # page names, or nothing for all pages
 PAGES = {"plan": "", "compare": "compare", "why": "why", "test_design": "test_design"}
 
